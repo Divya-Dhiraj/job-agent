@@ -59,7 +59,7 @@ def _pick_option(value: str, options: list[str]) -> str | None:
     """The option that means `value` (Yes/Ja, Germany/Deutschland…); None if nothing fits well."""
     if not options or not value:
         return None
-    if "," in value:   # "Salzgitter, Germany" → try "Germany", then "Salzgitter"
+    if "," in value:   # "Berlin, Germany" → try "Germany", then "Berlin"
         for part in reversed([x.strip() for x in value.split(",") if x.strip()]):
             hit = _pick_option(part, options)
             if hit:

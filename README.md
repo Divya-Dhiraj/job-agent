@@ -16,6 +16,11 @@ Everything personal (your data, CVs, answers) stays on your computer. Keys are s
 
 ---
 
+## Using it yourself
+
+This repository is read-only for others: **clone it** (or fork it into your own GitHub account) and run your own
+copy — your data, keys and settings stay on your computer. Improvements are welcome as issues.
+
 ## Install
 
 ### What you need
