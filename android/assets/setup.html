@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f3ff;color:#22173f;font:16px/1.5 system-ui,sans-serif;padding:24px;box-sizing:border-box}
+@media (prefers-color-scheme:dark){body{background:#141022;color:#f1ecff} input{background:#221a3a;color:#f1ecff;border-color:#4a3d7a}}
+.box{max-width:380px;width:100%;text-align:center} h1{font-size:22px;margin:12px 0 6px} ol{text-align:left;margin:12px 0 16px;padding-left:22px}
+input{font:inherit;width:100%;box-sizing:border-box;border:2px solid #cfc3f5;border-radius:12px;padding:12px;margin:6px 0}
+button{font:inherit;font-weight:800;background:#6b3ff0;color:#fff;border:0;border-bottom:4px solid #4f26c9;border-radius:14px;padding:12px 28px;margin-top:10px;width:100%}
+.err{color:#d33;min-height:1.4em;font-size:14px} code{background:rgba(107,63,240,.12);padding:1px 5px;border-radius:6px}</style></head>
+<body><div class="box">
+<svg width="96" height="96" viewBox="0 0 120 120"><path d="M10 60 L108 16 L76 106 L58 74 Z" fill="#fff" stroke="#2a1b5e" stroke-width="5" stroke-linejoin="round"/><path d="M58 74 L76 106 L68 80 Z" fill="#c9b8ff" stroke="#2a1b5e" stroke-width="5" stroke-linejoin="round"/><path d="M58 74 L108 16" stroke="#2a1b5e" stroke-width="4" stroke-linecap="round"/></svg>
+<h1>Connect to your Job Agent</h1>
+<p>This app opens the Job Agent running on <b>your own computer</b> — privately, through Tailscale.</p>
+<ol><li>Install <b>Tailscale</b> on your computer and this phone, signed in with the same account.</li>
+<li>On your computer run <code>uv run jobagent remote setup</code> — it shows your address.</li>
+<li>Type that address here (it ends in <b>.ts.net</b>).</li></ol>
+<input id="u" type="url" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://your-computer.your-tailnet.ts.net">
+<div class="err" id="e"></div>
+<button onclick="go()">Connect</button></div>
+<script>
+const u = document.getElementById("u");
+try { u.value = JobAgentApp.currentServer() || ""; } catch (x) {}
+function go(){
+  const ok = window.JobAgentApp && JobAgentApp.setServer(u.value);
+  document.getElementById("e").textContent = ok ? "" : "That doesn't look like your Job Agent address (https://….ts.net).";
+}
+u.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+</script></body></html>

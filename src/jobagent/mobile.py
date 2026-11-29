@@ -2,7 +2,7 @@
 
 `jobagent mobile apk` builds output/JobAgent.apk from android/ with the plain Android build tools (no Gradle):
 icons from the app's own icon, the Tailscale address baked in, signed with a key kept in data/android/ whose
-password lives only in the macOS Keychain.
+password lives only in the system keychain.
 """
 from __future__ import annotations
 
@@ -97,10 +97,13 @@ def _keystore(env: dict, keytool: Path) -> str:
     return pw
 
 
-def build_apk(version_code: int | None = None, version_name: str = "1.0") -> Path:
-    url = remote.url()
-    if not url:
-        raise BuildError("Remote access is off — run `jobagent remote setup` first (the app opens your Tailscale address).")
+def build_apk(version_code: int | None = None, version_name: str = "1.0", shared: bool = False) -> Path:
+    """Your own app (your Tailscale address built in), or shared=True: one app for anyone — it asks for the
+    address on first start (published on GitHub Releases so nobody needs the Android build tools)."""
+    url = "" if shared else remote.url()
+    if not url and not shared:
+        raise BuildError("Remote access is off — run `jobagent remote setup` first (the app opens your Tailscale address), "
+                         "or download the shared app from the GitHub releases page.")
     sdk_dir, jhome = sdk(), java_home()
     bt = _latest(sdk_dir / "build-tools")
     platform = sorted((sdk_dir / "platforms").iterdir())[-1] / "android.jar"
@@ -112,7 +115,7 @@ def build_apk(version_code: int | None = None, version_name: str = "1.0") -> Pat
         d.mkdir(parents=True)
     shutil.copytree(ANDROID / "res", res)
     (res / "values" / "strings.xml").write_text(
-        f'<?xml version="1.0" encoding="utf-8"?>\n<resources><string name="app_url" translatable="false">{url}/#home</string></resources>\n')
+        f'<?xml version="1.0" encoding="utf-8"?>\n<resources><string name="app_url" translatable="false">{url + "/#home" if url else ""}</string></resources>\n')
     _icons(res)
 
     version_code = version_code or int(__import__("time").time() // 60)   # always newer, so updates install over it
@@ -128,7 +131,7 @@ def build_apk(version_code: int | None = None, version_name: str = "1.0") -> Pat
         z.write(dex / "classes.dex", "classes.dex")
     _run([bt / "zipalign", "-p", "-f", "4", BUILD / "base.apk", BUILD / "aligned.apk"], env)
     pw = _keystore(env, jhome / "bin" / "keytool")
-    out = config.SHARED_OUTPUT_DIR / "JobAgent.apk"
+    out = config.SHARED_OUTPUT_DIR / ("JobAgent-android.apk" if shared else "JobAgent.apk")
     out.parent.mkdir(parents=True, exist_ok=True)
     _run([bt / "apksigner", "sign", "--ks", KEYSTORE, "--ks-pass", "env:KS_PASS", "--ks-key-alias", "jobagent",
           "--out", out, BUILD / "aligned.apk"], {**env, "KS_PASS": pw})

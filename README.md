@@ -63,6 +63,26 @@ uv run jobagent ui
 3. Click the Job Agent icon → paste the pairing code (setup shows it; also in the dashboard under Settings)
 
 On any job ad: **🎯 CV + letter for this job**. On any application form: **✨ Fill**.
+(The extension is also attached to every [release](https://github.com/Divya-Dhiraj/job-agent/releases) as a zip.)
+
+### Phone app (Android) — optional
+
+Use Job Agent from your phone, privately through [Tailscale](https://tailscale.com) (free):
+
+1. Install Tailscale on your computer and phone (same account), then on the computer: `uv run jobagent remote setup`
+   — it prints your private address (`https://<your-computer>.<tailnet>.ts.net`)
+2. Download **JobAgent-android.apk** from the [latest release](https://github.com/Divya-Dhiraj/job-agent/releases/latest)
+   on the phone, open it and allow installing
+3. Open the app and type your address — done (change it later from the "Can't reach" page)
+
+Prefer your own build with the address built in? `uv run jobagent mobile apk` (needs the Android command-line tools +
+JDK 17). iPhone: the `ios/` app builds for the simulator with Xcode (`uv run jobagent mobile ios-sim`); on the phone,
+open your address in Safari and *Add to Home Screen*.
+
+### Desktop icon
+
+`jobagent setup` puts a **Job Agent** icon on your Desktop (macOS app / Windows shortcut) that starts and opens the
+dashboard. Run it again any time: `uv run python -c "from jobagent import shortcut; print(shortcut.create())"`.
 
 ---
 
@@ -88,6 +108,14 @@ On any job ad: **🎯 CV + letter for this job**. On any application form: **✨
 - Nothing is sent to an employer without you: emails need your Send + confirm, forms need your Submit
 - Job boards that need a login (LinkedIn, Indeed, StepStone, XING, Glassdoor) are never scraped and never
   auto-submitted — open the ad in Chrome and use the extension
+
+## Releases (maintainer)
+
+```bash
+uv run jobagent mobile apk-shared                    # output/JobAgent-android.apk (asks for the address)
+cd chrome-extension && zip -r ../output/job-agent-extension.zip . && cd ..
+gh release create vX.Y.Z output/JobAgent-android.apk output/job-agent-extension.zip --notes "…"
+```
 
 ## For developers
 

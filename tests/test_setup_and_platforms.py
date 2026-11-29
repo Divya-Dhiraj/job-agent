@@ -92,3 +92,15 @@ def test_os_helpers(monkeypatch):
     monkeypatch.delenv("XPC_SERVICE_NAME", raising=False)
     assert osutil.restart() is False                                                    # nobody to restart us: don't exit
     assert osutil.venv_bin("jobagent").name in ("jobagent", "jobagent.exe")
+
+
+def test_shared_android_app_asks_for_the_address():
+    """The shared phone app has no address built in: it shows setup.html, saves a valid https address, and offers
+    "Change the address" on the can't-reach page."""
+    main = (ROOT / "android" / "src" / "local" / "jobagent" / "app" / "MainActivity.java").read_text()
+    assert 'getString("server_url"' in main and "setup.html" in main and "public boolean setServer" in main
+    assert '!"https".equals(p.getScheme())' in main                                 # only https addresses
+    setup = (ROOT / "android" / "assets" / "setup.html").read_text()
+    offline = (ROOT / "android" / "assets" / "offline.html").read_text()
+    assert "JobAgentApp.setServer" in setup and "jobagent remote setup" in setup
+    assert "changeServer" in offline and "Mac" not in offline

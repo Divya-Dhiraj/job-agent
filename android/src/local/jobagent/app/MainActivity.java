@@ -3,6 +3,7 @@ package local.jobagent.app;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
@@ -24,8 +25,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Job Agent for Android: a full-screen window onto your own Job Agent, which runs on your Mac and is reached
- * privately through Tailscale. Syncs a local on-device Vault (answers + tailored PDFs + Downloads/JobAgent mirror)
+ * Job Agent for Android: a full-screen window onto your own Job Agent, which runs on your computer and is reached
+ * privately through Tailscale. The address is built in (your own build) or asked for on first start (shared build),
+ * and can be changed from the "can't reach" page. Syncs a local on-device Vault (answers + tailored PDFs + Downloads/JobAgent mirror)
  * that powers Chrome AutofillService, Android's system file picker, and the in-app PhoneFormActivity.
  */
 public class MainActivity extends Activity {
@@ -42,8 +44,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        home = getString(R.string.app_url);
-        host = Uri.parse(home).getHost();
+        String baked = getString(R.string.app_url);
+        home = prefs().getString("server_url", baked == null ? "" : baked);
+        host = home.isEmpty() ? null : Uri.parse(home).getHost();
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.pageBg));
         setContentView(web);
@@ -60,8 +63,26 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "JobAgentApp");
         web.setWebViewClient(new Client());
         web.setWebChromeClient(new Chrome());
-        if (state != null) web.restoreState(state);
-        else web.loadUrl(home);
+        if (state != null && !home.isEmpty()) web.restoreState(state);
+        else web.loadUrl(home.isEmpty() ? SETUP : home);
+    }
+
+    private static final String SETUP = "file:///android_asset/setup.html";
+
+    private SharedPreferences prefs() {
+        return getSharedPreferences("jobagent", MODE_PRIVATE);
+    }
+
+    /** "https://name.tailnet.ts.net" (with or without https:// and a path) → its home page; null if it isn't one. */
+    static String normalise(String raw) {
+        if (raw == null) return null;
+        String u = raw.trim();
+        if (u.isEmpty()) return null;
+        if (!u.contains("://")) u = "https://" + u;
+        Uri p = Uri.parse(u);
+        if (!"https".equals(p.getScheme()) || p.getHost() == null || !p.getHost().contains(".")) return null;
+        String port = p.getPort() > 0 ? ":" + p.getPort() : "";
+        return "https://" + p.getHost() + port + "/#home";
     }
 
     private boolean ours(Uri u) {
@@ -179,7 +200,32 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public void retry() {
-            runOnUiThread(() -> web.loadUrl(home));
+            runOnUiThread(() -> web.loadUrl(home.isEmpty() ? SETUP : home));
+        }
+
+        /** setup.html: your Job Agent's address (https://…ts.net from `jobagent remote setup`). */
+        @JavascriptInterface
+        public boolean setServer(String raw) {
+            final String url = normalise(raw);
+            if (url == null) return false;
+            prefs().edit().putString("server_url", url).apply();
+            runOnUiThread(() -> {
+                home = url;
+                host = Uri.parse(url).getHost();
+                web.clearHistory();
+                web.loadUrl(home);
+            });
+            return true;
+        }
+
+        @JavascriptInterface
+        public String currentServer() {
+            return home.isEmpty() ? "" : home.replace("/#home", "");
+        }
+
+        @JavascriptInterface
+        public void changeServer() {
+            runOnUiThread(() -> web.loadUrl(SETUP));
         }
 
         @JavascriptInterface

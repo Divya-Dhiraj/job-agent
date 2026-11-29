@@ -389,7 +389,7 @@ def cmd_mobile(args: argparse.Namespace) -> int:
         print(f"✓ Built {app} for the iPhone simulator.")
         return 0
     try:
-        out = mobile.build_apk()
+        out = mobile.build_apk(shared=args.action == "apk-shared")
     except mobile.BuildError as exc:
         print("✗", exc)
         return 1
@@ -511,7 +511,8 @@ def main(argv: list[str] | None = None) -> int:
     rm.add_argument("action", choices=["setup", "status", "disable"])
     rm.set_defaults(fn=cmd_remote)
     mo = sub.add_parser("mobile", help="build your private phone app (Android .apk)")
-    mo.add_argument("action", choices=["apk", "ios-sim"])
+    mo.add_argument("action", choices=["apk", "apk-shared", "ios-sim"],
+                    help="apk: your own (address built in) · apk-shared: for anyone (asks for the address)")
     mo.set_defaults(fn=cmd_mobile)
     pr = sub.add_parser("profile", help="👥 people using this Job Agent: list / create / use / rm-start")
     pr.add_argument("action", choices=["list", "create", "use", "rm-start"])
