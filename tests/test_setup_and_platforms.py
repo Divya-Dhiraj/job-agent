@@ -69,19 +69,29 @@ def test_windows_gets_scheduled_tasks(monkeypatch, tmp_path):
     monkeypatch.setattr(services, "WIN_DIR", tmp_path / "windows")
     monkeypatch.setattr(services, "LOG_DIR", tmp_path / "logs")
     monkeypatch.setattr(services.secrets, "get", lambda k: None)                       # no Telegram → no bot task
-    calls = []
+    monkeypatch.setenv("APPDATA", str(tmp_path / "AppData"))
+    calls, started = [], []
     monkeypatch.setattr(services, "_schtasks", lambda *a: calls.append(a) or subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(services.subprocess, "Popen", lambda args, **k: started.append(args))
+    monkeypatch.setattr(osutil, "detached", lambda: {})
     out = services.install()
     made = {c[c.index("/TN") + 1]: c for c in calls if c[0] == "/Create"}
-    assert set(made) == {"JobAgent\\ui", "JobAgent\\resumematcher", "JobAgent\\run 07", "JobAgent\\run 13",
+    assert set(made) == {"JobAgent\\resumematcher", "JobAgent\\run 07", "JobAgent\\run 13",
                          "JobAgent\\gmail", "JobAgent\\weekly", "JobAgent\\backup"}
-    assert made["JobAgent\\ui"][-2:] == ("/SC", "ONLOGON") and "13:00" in made["JobAgent\\run 13"]
+    assert not any("ONLOGON" in c for c in calls)                                       # would need admin rights
+    assert "13:00" in made["JobAgent\\run 13"]
+    startup = tmp_path / "AppData" / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Startup"
+    assert (startup / "JobAgent ui.vbs").exists() and (startup / "JobAgent resumematcher.vbs").exists()
+    assert any(str(a[-1]).endswith("ui.vbs") for a in started)                           # started now, too
+    assert services.installed("ui")
+    services.uninstall()
+    assert not (startup / "JobAgent ui.vbs").exists()
     vbs = (tmp_path / "windows" / "run.vbs").read_text()
     cmd = (tmp_path / "windows" / "run.cmd").read_text()
     assert "run.cmd" in vbs and ", 0, False" in vbs                                    # hidden window
     assert "run --trigger schedule --wait" in cmd and "JOBAGENT_SCHEDULED=1" in cmd
     assert "JOBAGENT_SCHEDULED" not in (tmp_path / "windows" / "ui.cmd").read_text()
-    assert ("/Run", "/TN", "JobAgent\\ui") in calls and "✓ ui" in out
+    assert "✓ ui" in out
 
 
 def test_os_helpers(monkeypatch):

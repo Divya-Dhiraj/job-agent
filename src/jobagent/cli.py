@@ -455,7 +455,17 @@ def _scheduled(args: argparse.Namespace) -> bool:
             or getattr(args, "all_profiles", False))
 
 
+def _safe_console() -> None:
+    """Windows consoles / log files may not take emoji: never crash on printing."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")      # type: ignore[attr-defined]
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _safe_console()
     p = argparse.ArgumentParser(prog="jobagent")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor", help="check Gemini, Claude CLI, DB").set_defaults(fn=cmd_doctor)

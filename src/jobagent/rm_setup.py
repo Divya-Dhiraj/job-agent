@@ -92,7 +92,9 @@ def install(path: str | None = None) -> str:
     if not (repo / "docker-compose.yml").exists():
         if not shutil.which("git"):
             return "git isn't installed (https://git-scm.com) — install it and run this again."
-        r = subprocess.run(["git", "clone", FORK_URL, str(repo)], capture_output=True, text=True)
+        # Windows: keep Linux line endings — the files run inside Linux containers
+        args = ["git", "clone"] + (["-c", "core.autocrlf=false"] if osutil.IS_WIN else []) + [FORK_URL, str(repo)]
+        r = subprocess.run(args, capture_output=True, text=True)
         if r.returncode != 0:
             return f"Couldn't clone {FORK_URL}: {r.stderr[-300:]}"
     save_machine(resume_matcher_repo=str(repo))
