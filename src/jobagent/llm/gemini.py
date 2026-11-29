@@ -39,7 +39,8 @@ def _pace(model: str) -> None:
         q.append(time.monotonic())
 
 
-_out_until: dict[str, float] = {}     # model → monotonic time: the daily quota is used up, don't wait on retries
+_out_until: dict[str, float] = {}     # model → monotonic time: quota used up / overloaded — skip it until then
+OVERLOAD_PAUSE_S = 600                # a model answering 503 "high demand" is skipped for 10 minutes
 
 
 def _daily(exc: Exception) -> bool:
@@ -49,7 +50,7 @@ def _daily(exc: Exception) -> bool:
 def generate(model: str, prompt: str, *, system: str | None = None, json_mode: bool = True) -> LLMResult:
     global _client
     if _out_until.get(model, 0) > time.monotonic():
-        raise RateLimited(f"gemini {model}: quota exhausted (daily — skipped for now)")
+        raise RateLimited(f"gemini {model}: quota exhausted or overloaded — skipped for now")
     cfg = config.models()["providers"]["gemini"]
     retries = int(cfg.get("max_429_retries", 4))
     gen_cfg = types.GenerateContentConfig(
@@ -74,12 +75,17 @@ def generate(model: str, prompt: str, *, system: str | None = None, json_mode: b
                 continue
             if exc.code == 429:
                 raise RateLimited(f"gemini {model}: quota exhausted") from exc
-            if transient:
+            if transient:          # overloaded right now: the next calls go straight to the next model for a while
+                _out_until[model] = time.monotonic() + OVERLOAD_PAUSE_S
                 raise RateLimited(f"gemini {model}: unavailable (HTTP {exc.code}) after retries") from exc
             raise ProviderError(f"gemini {model}: HTTP {exc.code}: {exc.message}") from exc
         except Exception as exc:                  # network hiccup / closed connection: fresh client, try again
             with _lock:
                 _client = None
+            if "timeout" in f"{type(exc).__name__} {exc}".lower():
+                # a timed-out model is overloaded: waiting 60 s again won't help — next model, and skip it for a while
+                _out_until[model] = time.monotonic() + OVERLOAD_PAUSE_S
+                raise RateLimited(f"gemini {model}: unavailable (timed out)") from exc
             if attempt < retries:
                 time.sleep(min(delay, 10))
                 continue

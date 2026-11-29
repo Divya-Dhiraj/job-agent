@@ -107,3 +107,37 @@ def test_analysis_results_are_cached(monkeypatch):
     assert len(calls) == 2 and m1 == "m1" and m2 == "cache:m1"     # identical input served from cache
     router.run_task("role_answer", "q", Ping); router.run_task("role_answer", "q", Ping)
     assert len(calls) == 4                                            # writing tasks are never cached
+
+
+def test_overloaded_gemini_model_is_skipped_for_a_while(monkeypatch):
+    """A model answering 503 (or timing out) is skipped for 10 minutes, so each call doesn't wait on it again."""
+    from google.genai import errors
+    from jobagent.llm import gemini
+    from jobagent.llm.base import RateLimited
+    monkeypatch.setattr(gemini, "_out_until", {})
+    monkeypatch.setattr(gemini, "_pace", lambda m: None)
+    monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
+    calls = []
+
+    class Models:
+        def generate_content(self, model, contents, config):
+            calls.append(model)
+            raise errors.APIError(503, {"error": {"message": "high demand", "status": "UNAVAILABLE"}})
+    monkeypatch.setattr(gemini, "client", lambda: type("C", (), {"models": Models()})())
+    import pytest
+    with pytest.raises(RateLimited):
+        gemini.generate("gemini-3.5-flash", "hi")
+    n = len(calls)
+    with pytest.raises(RateLimited, match="skipped"):
+        gemini.generate("gemini-3.5-flash", "hi")
+    assert len(calls) == n                                          # not asked again
+
+    class Slow:
+        def generate_content(self, model, contents, config):
+            calls.append(model)
+            raise TimeoutError("ReadTimeout")
+    monkeypatch.setattr(gemini, "client", lambda: type("C", (), {"models": Slow()})())
+    before = len(calls)
+    with pytest.raises(RateLimited, match="timed out"):
+        gemini.generate("gemini-3.5-flash-lite", "hi")
+    assert len(calls) == before + 1                                  # one try, no 60-second retries
