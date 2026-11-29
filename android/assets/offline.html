@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f3ff;color:#22173f;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+@media (prefers-color-scheme:dark){body{background:#141022;color:#f1ecff}}
+h1{font-size:22px;margin:12px 0 6px} ol{text-align:left;max-width:320px;margin:12px auto}
+button{font:inherit;font-weight:800;background:#6b3ff0;color:#fff;border:0;border-bottom:4px solid #4f26c9;border-radius:14px;padding:12px 28px;margin-top:10px}</style></head>
+<body><div>
+<svg width="110" height="110" viewBox="0 0 120 120"><path d="M10 60 L108 16 L76 106 L58 74 Z" fill="#fff" stroke="#2a1b5e" stroke-width="5" stroke-linejoin="round"/><path d="M58 74 L76 106 L68 80 Z" fill="#c9b8ff" stroke="#2a1b5e" stroke-width="5" stroke-linejoin="round"/><path d="M58 74 L108 16" stroke="#2a1b5e" stroke-width="4" stroke-linecap="round"/><path d="M43 56 Q50 60 57 56 M65 46 Q72 50 79 46" stroke="#2a1b5e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M58 68 Q64 70 70 64" fill="none" stroke="#2a1b5e" stroke-width="3" stroke-linecap="round"/></svg>
+<h1>Can't reach your Mac</h1>
+<p>Job Agent runs on your Mac and only talks to your own devices.</p>
+<ol><li>Open <b>Tailscale</b> on this phone and make sure it's <b>connected</b>.</li><li>Your Mac is <b>on and awake</b>, with Tailscale running.</li></ol>
+<button onclick="(window.JobAgentApp ? JobAgentApp.retry() : window.webkit.messageHandlers.jobagent.postMessage(1))">Try again</button></div></body></html>

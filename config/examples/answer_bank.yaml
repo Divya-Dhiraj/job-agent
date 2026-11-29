@@ -1,0 +1,22 @@
+# Facts for application forms — `jobagent setup` asks for the important ones; edit the rest in the dashboard
+# (Settings → Form answers). Phone and address are only typed into forms, never sent to an AI.
+phone: ''
+street_address: ''
+postal_code: ''
+city: ''
+nationality: ''
+work_permit: ''                # e.g. "EU citizen" / "EU Blue Card" / "Work permit for Germany"
+needs_visa_sponsorship: false
+earliest_start: immediately    # or YYYY-MM-DD
+notice_period: none            # e.g. "4 weeks"
+salary:
+  expected_eur_gross_year: 50000
+  negotiable: true
+willing_to_relocate: true
+remote_preference: any         # any / remote / hybrid / onsite
+drivers_license: null
+weekly_hours: 40
+links:
+  linkedin: ''
+how_did_you_hear_default: Company careers page
+custom: {}                     # learned answers: question -> answer

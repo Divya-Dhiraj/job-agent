@@ -1,0 +1,37 @@
+# ── personal data and runtime state — never commit ─────────────────────────────
+data/
+output/
+profile/
+# other people's profiles (their data, CVs, settings)
+profiles/
+# your own config (made from config/examples/ by `jobagent setup`)
+config/profile.yaml
+config/rules.yaml
+config/search_terms.yaml
+config/resume_matcher.yaml
+# contains your Tailscale login
+config/remote.yaml
+config/profiles.yaml
+config/machine.yaml
+*.token.json
+token*.json
+credentials*.json
+client_secret*.json
+.env
+*.keystore
+# generated per computer (contain local paths)
+launchd/*.plist
+launchd/ensure_resume_matcher.sh
+launchd/JobAgent.applescript
+Job Agent.app/
+# python / tools
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+.claude/
+.idea/
+.vscode/

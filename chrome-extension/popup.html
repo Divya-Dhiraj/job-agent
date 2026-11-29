@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Job Agent Autofill</title>
+<style>
+*{box-sizing:border-box;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif}
+:root{--bg:#f6f4fb;--panel:#fff;--soft:#f1edfa;--line:#e7e2f3;--text:#1d1730;--muted:#6c6584;--accent:#6b3ff0;--accent-d:#5530d4;--ok:#11a364;--bad:#dc3f47}
+@media (prefers-color-scheme: dark){:root{--bg:#131020;--panel:#1c1830;--soft:#252040;--line:#2f2950;--text:#f1eeff;--muted:#a39bbd;--accent:#9d7dff;--accent-d:#7a5af0;--ok:#34cf8b;--bad:#ff6b72}}
+body{margin:0;width:380px;background:var(--bg);color:var(--text);font-size:14px}
+header{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)} header b{font-size:15px;font-weight:900}
+header #status{margin-left:auto;font-size:12px;font-weight:800}
+main{padding:12px 14px;animation:fade .2s} @keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.tabs{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:10px} .tabs button{flex:1;border:0;background:none;font-weight:800;font-size:12px;padding:7px 4px;border-radius:9px;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 13px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 var(--line);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:none} .btn.primary{background:var(--accent);border-color:var(--accent-d);color:#fff;box-shadow:0 2px 0 var(--accent-d);width:100%;padding:10px} .mini{font-size:12px;padding:4px 9px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:13px;margin:4px 0;background:var(--panel);color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)} input.invalid,textarea.invalid{border-color:var(--bad)}
+.muted{color:var(--muted);font-size:12px;font-weight:600} .ok{color:var(--ok);font-weight:800} .bad{color:var(--bad);font-weight:800}
+.det{border-top:1px solid var(--line);padding:7px 0} .det:first-child{border-top:0} .det label{display:block;font-size:12px;font-weight:800;margin-bottom:2px}
+.det input,.det select{margin:0} .det .note{font-size:11px;color:var(--muted)} .det .st{font-size:11px;font-weight:800;color:var(--ok);min-height:13px}
+.rule{border:1px solid var(--line);border-radius:11px;padding:8px;margin-bottom:8px} .rule input.lab{font-weight:800}
+.chk{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;padding:2px 0} .chk input{width:auto;margin:0}
+.ans{border-top:1px solid var(--line);padding:7px 0;font-size:13px;display:flex;gap:8px;align-items:flex-start} .ans:first-child{border-top:0}
+.ans div{flex:1;min-width:0;word-break:break-word} .ans b{display:block}
+#list{max-height:220px;overflow:auto} label{font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+details>summary{cursor:pointer}
+</style></head><body>
+<header><img src="icons/icon32.png" width="26" height="26" alt=""><b>Job Agent</b><span id="status" class="muted">Checking…</span></header>
+<main>
+  <div id="statusmsg"></div>
+  <div class="card" id="update" hidden style="border-color:var(--accent)">
+    <b>🔄 A new version is ready</b>
+    <p class="muted" style="margin:4px 0 8px">Make sure <b>Developer mode</b> is on in <code>chrome://extensions</code> (top right) — Chrome switches unpacked extensions off when they update without it.</p>
+    <button class="btn primary" id="updateNow">Update now</button>
+    <p class="muted" style="margin:6px 0 0">Then reload your open job tabs.</p></div>
+  <div class="card" id="pair" hidden>
+    <b>Connect to your Job Agent</b>
+    <p class="muted" style="margin:4px 0">In Job Agent open <b>Settings → 🧩 Extension &amp; phone</b> and copy the pairing code.</p>
+    <input id="code" placeholder="Pairing code" autocomplete="off"><button class="btn primary" id="saveCode">Connect</button>
+  </div>
+  <div class="card" id="main" hidden>
+    <button class="btn primary" id="fill">✨ Fill this page</button>
+    <button class="btn" id="tailor" style="margin-top:8px;width:100%;padding:10px">🎯 Make CV + letter for this job</button>
+    <div class="muted" style="margin:8px 0 0;display:flex;justify-content:space-between;gap:8px;align-items:center"><span>or Alt+Shift+F on any form</span>
+      <label class="muted"><input type="checkbox" id="hide" style="width:auto;margin:0"> Hide Pip button</label></div>
+  </div>
+  <div id="tabsBox" hidden>
+    <div class="tabs"><button data-tab="details" class="on">👤 Details</button><button data-tab="files">📎 Attachments</button><button data-tab="answers">💬 Answers</button></div>
+    <div class="card tab" id="t-details"><div class="muted" style="margin-bottom:6px">Filled into every form. Changes save as you type.</div><div id="details"></div></div>
+    <div class="card tab" id="t-files" hidden><div class="muted" style="margin-bottom:6px">Which documents go into which upload field. A field matches when its label contains one of the names (separated by “/”).</div>
+      <div id="rules"></div><button class="btn mini" id="addRule" style="margin-top:8px">➕ Add an upload field</button>
+      <p class="muted" style="margin:8px 0 0">Add documents in Job Agent → 📎 Documents.</p></div>
+    <div class="card tab" id="t-answers" hidden><div class="muted">Reused on every form — also learned when you type on a form.</div>
+      <div id="list"></div>
+      <details style="margin-top:6px" open><summary class="muted" style="cursor:pointer">➕ Add a question and answer</summary>
+        <input id="q" placeholder="Question as forms ask it, e.g. How did you hear about us?">
+        <textarea id="a" rows="2" placeholder="Your answer"></textarea>
+        <button class="btn mini" id="add">Save</button></details></div>
+  </div>
+</main>
+<script src="popup.js"></script>
+</body></html>

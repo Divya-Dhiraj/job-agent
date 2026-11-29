@@ -1,0 +1,405 @@
+{
+ "items": [
+  {
+   "SearchId": 1,
+   "Keyword": "data",
+   "CorrectedKeyword": null,
+   "UseExactKeywordFlag": false,
+   "SuggestedKeyword": null,
+   "ExecuteSpellCheckFlag": true,
+   "Location": null,
+   "LocationId": null,
+   "Radius": 0,
+   "RadiusUnit": "MI",
+   "SelectedTitlesFacet": null,
+   "SelectedCategoriesFacet": null,
+   "SelectedPostingDatesFacet": null,
+   "SelectedLocationsFacet": null,
+   "LastSelectedFacet": null,
+   "Facets": "TITLES;LOCATIONS;LOCATION_LEVEL1;LOCATION_LEVEL2;LOCATION_LEVEL3;CATEGORIES;POSTING_DATES;WORK_LOCATIONS;FLEX_FIELDS;ORGANIZATIONS;WORKPLACE_TYPES",
+   "Offset": 0,
+   "Limit": 5,
+   "SortBy": "POSTING_DATES_DESC",
+   "TotalJobsCount": 8,
+   "Latitude": null,
+   "Longitude": null,
+   "SiteNumber": "CX_1",
+   "JobFamilyId": null,
+   "PostingStartDate": null,
+   "PostingEndDate": null,
+   "SelectedWorkLocationsFacet": null,
+   "RequisitionId": null,
+   "CandidateNumber": null,
+   "WorkLocationZipCode": null,
+   "WorkLocationCountryCode": null,
+   "SelectedFlexFieldsFacets": null,
+   "OrganizationId": null,
+   "SelectedOrganizationsFacet": null,
+   "UserTargetFacetName": null,
+   "UserTargetFacetInputTerm": null,
+   "HotJobFlag": null,
+   "WorkplaceType": null,
+   "SelectedWorkplaceTypesFacet": null,
+   "BotQRShortCode": null,
+   "requisitionList": [
+    {
+     "Id": "1177",
+     "Title": "Data Platform Engineer",
+     "PostedDate": "2026-11-23",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "RO",
+     "GeographyId": 100001116924769,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": "ORA_HYBRID",
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000068606142,
+     "LegalEmployerId": 300000068340705,
+     "OrganizationId": 300000068606142,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "You have a passion for technology and want to make the world a greener place?\n\n\n\nJoin the forefront of energy transition with E.ON Software Development. As a professional services organization, we collaborate closely with our business units, providing pivotal services that accelerate E.ON's ambitious Digital Transformation strategy.\n\n",
+     "PrimaryLocation": "700019, Iasi, Romania",
+     "Distance": 1795392000000.0,
+     "TrendingFlag": false,
+     "BeFirstToApplyFlag": true,
+     "Relevancy": 42.93031692504883,
+     "WorkplaceType": "Hybrid",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null,
+     "secondaryLocations": [
+      {
+       "RequisitionLocationId": 300000123481014,
+       "GeographyNodeId": 100002236812723,
+       "GeographyId": 100001116937835,
+       "Name": "013702, Bucuresti, Romania",
+       "CountryCode": "RO",
+       "Latitude": null,
+       "Longitude": null
+      },
+      {
+       "RequisitionLocationId": 300000123481015,
+       "GeographyNodeId": 100002236812744,
+       "GeographyId": 100001116950970,
+       "Name": "400185, Cluj-Napoca, Romania",
+       "CountryCode": "RO",
+       "Latitude": null,
+       "Longitude": null
+      },
+      {
+       "RequisitionLocationId": 300000123481016,
+       "GeographyNodeId": 100002236812636,
+       "GeographyId": 100001116939782,
+       "Name": "300562, Timisoara, Romania",
+       "CountryCode": "RO",
+       "Latitude": null,
+       "Longitude": null
+      }
+     ]
+    },
+    {
+     "Id": "895",
+     "Title": "Data Engineer",
+     "PostedDate": "2026-11-12",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "SE",
+     "GeographyId": 100000009721699,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": null,
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000009168071,
+     "LegalEmployerId": 300000009164022,
+     "OrganizationId": 300000009168071,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "",
+     "PrimaryLocation": "211 20, Malmoe, Sweden",
+     "Distance": 1794441600000.0,
+     "TrendingFlag": true,
+     "BeFirstToApplyFlag": false,
+     "Relevancy": 54.26465606689453,
+     "WorkplaceType": "",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null,
+     "secondaryLocations": []
+    },
+    {
+     "Id": "1115",
+     "Title": "Data Platform Engineer (m/w/d)",
+     "PostedDate": "2026-11-12",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "DE",
+     "GeographyId": 100000005364141,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": "ORA_HYBRID",
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000064732586,
+     "LegalEmployerId": 300000068316454,
+     "OrganizationId": 300000064732586,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "",
+     "PrimaryLocation": "14482, Potsdam, Germany",
+     "Distance": 1794441600000.0,
+     "TrendingFlag": true,
+     "BeFirstToApplyFlag": false,
+     "Relevancy": 44.44379425048828,
+     "WorkplaceType": "Hybrid",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null,
+     "secondaryLocations": [
+      {
+       "RequisitionLocationId": 300000107755987,
+       "GeographyNodeId": 100002236813289,
+       "GeographyId": 100000005374687,
+       "Name": "45131, Essen, Germany",
+       "CountryCode": "DE",
+       "Latitude": 51.4293,
+       "Longitude": 7.00387
+      },
+      {
+       "RequisitionLocationId": 300000107755988,
+       "GeographyNodeId": 100002236813179,
+       "GeographyId": 100000005362861,
+       "Name": "80634, Muenchen, Germany",
+       "CountryCode": "DE",
+       "Latitude": 48.15048,
+       "Longitude": 11.52935
+      }
+     ]
+    }
+   ],
+   "categoriesFacet": [
+    {
+     "Id": 300000009930663,
+     "Name": "JA_IT",
+     "TotalCount": 8
+    }
+   ],
+   "locationsFacet": [
+    {
+     "Id": 300000000468519,
+     "Name": "Sweden",
+     "TotalCount": 3
+    },
+    {
+     "Id": 100000009700243,
+     "Name": "Malmoe, Sweden",
+     "TotalCount": 3
+    },
+    {
+     "Id": 100000009721699,
+     "Name": "211 20, Malmoe, Sweden",
+     "TotalCount": 3
+    },
+    {
+     "Id": 300000000468099,
+     "Name": "Germany",
+     "TotalCount": 2
+    },
+    {
+     "Id": 100000005307039,
+     "Name": "Muenchen, Germany",
+     "TotalCount": 2
+    },
+    {
+     "Id": 100000005307283,
+     "Name": "Potsdam, Germany",
+     "TotalCount": 2
+    },
+    {
+     "Id": 100000005310360,
+     "Name": "Essen, Germany",
+     "TotalCount": 2
+    },
+    {
+     "Id": 100000005362861,
+     "Name": "80634, Muenchen, Germany",
+     "TotalCount": 2
+    },
+    {
+     "Id": 100000005364141,
+     "Name": "14482, Potsdam, Germany",
+     "TotalCount": 2
+    },
+    {
+     "Id": 100000005374687,
+     "Name": "45131, Essen, Germany",
+     "TotalCount": 2
+    },
+    {
+     "Id": 100000005305388,
+     "Name": "Wuerzburg, Germany",
+     "TotalCount": 1
+    },
+    {
+     "Id": 100000005306537,
+     "Name": "Landshut, Germany",
+     "TotalCount": 1
+    },
+    {
+     "Id": 100000005309495,
+     "Name": "Wunstorf, Germany",
+     "TotalCount": 1
+    },
+    {
+     "Id": 100000005358554,
+     "Name": "97080, Wuerzburg, Germany",
+     "TotalCount": 1
+    },
+    {
+     "Id": 100000005361278,
+     "Name": "84036, Landshut, Germany",
+     "TotalCount": 1
+    },
+    {
+     "Id": 100000005370710,
+     "Name": "31515, Wunstorf, Germany",
+     "TotalCount": 1
+    }
+   ],
+   "postingDatesFacet": [
+    {
+     "Id": 7,
+     "Name": "Less than 7 days",
+     "TotalCount": 1
+    },
+    {
+     "Id": 30,
+     "Name": "Less than 30 days",
+     "TotalCount": 7
+    },
+    {
+     "Id": 31,
+     "Name": "Greater than 30 days",
+     "TotalCount": 1
+    }
+   ],
+   "titlesFacet": [
+    {
+     "Id": "IT-02",
+     "Name": "IT Engineering",
+     "TotalCount": 4
+    },
+    {
+     "Id": "IT-03",
+     "Name": "Analytics & Data Science",
+     "TotalCount": 4
+    }
+   ],
+   "workLocationsFacet": [],
+   "flexFieldsFacet": [],
+   "organizationsFacet": [
+    {
+     "Id": 300000068606142,
+     "Name": "E.ON Software Development SRL",
+     "TotalCount": 3
+    },
+    {
+     "Id": 300000009168123,
+     "Name": "E.ON Energiinfrastruktur AB",
+     "TotalCount": 2
+    },
+    {
+     "Id": 300000064732586,
+     "Name": "E.ON Energie Deutschland GmbH",
+     "TotalCount": 2
+    },
+    {
+     "Id": 300000009168071,
+     "Name": "E.ON Sverige AB",
+     "TotalCount": 1
+    }
+   ],
+   "workplaceTypesFacet": [
+    {
+     "Id": "ORA_HYBRID",
+     "Name": "Hybrid",
+     "TotalCount": 7
+    },
+    {
+     "Id": "ORA_ON_SITE",
+     "Name": "On-site",
+     "TotalCount": 1
+    }
+   ]
+  }
+ ],
+ "count": 1,
+ "hasMore": false,
+ "limit": 200,
+ "offset": 0,
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://fa-eylc-saasfaeuraprod1.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions",
+   "name": "recruitingCEJobRequisitions",
+   "kind": "collection"
+  },
+  {
+   "rel": "action",
+   "href": "https://fa-eylc-saasfaeuraprod1.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionsLocationCoordinates",
+   "name": "getRequisitionsLocationCoordinates",
+   "kind": "other"
+  },
+  {
+   "rel": "action",
+   "href": "https://fa-eylc-saasfaeuraprod1.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionDetailsForMap",
+   "name": "getRequisitionDetailsForMap",
+   "kind": "other"
+  }
+ ]
+}

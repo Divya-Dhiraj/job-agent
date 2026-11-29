@@ -1,0 +1,7 @@
+# Personal facts used in forms (no secrets). `jobagent setup` fills this in.
+first_name: ''
+last_name: ''
+email: ''
+linkedin: ''
+location_city: ''
+country: Germany

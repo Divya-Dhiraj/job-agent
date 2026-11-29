@@ -1,0 +1,282 @@
+{
+ "ergebnisliste": [
+  {
+   "stellenangebotsart": "ARBEIT",
+   "stellenangebotsTitel": "Data Analyst (m/w/d)",
+   "quereinstiegGeeignet": false,
+   "arbeitszeitSchichtNachtWochenende": false,
+   "arbeitszeitTeilzeitAbend": false,
+   "arbeitszeitTeilzeitNachmittag": false,
+   "arbeitszeitTeilzeitVormittag": false,
+   "arbeitszeitTeilzeitFlexibel": false,
+   "arbeitszeitVollzeit": true,
+   "eintrittszeitraum": {
+    "von": "2026-11-23"
+   },
+   "verguetungsangabe": "STUNDENLOHN",
+   "artDerVerguetung": "GEHALTSSPANNE",
+   "gehaltsspanneVon": 25.0,
+   "gehaltsspanneBis": 28.0,
+   "vertragsdauer": "KEINE_ANGABE",
+   "istGeringfuegigeBeschaeftigung": true,
+   "stellenlokationen": [
+    {
+     "adresse": {
+      "plz": "88524",
+      "ort": "Uttenweiler",
+      "region": "BADEN_WUERTTEMBERG",
+      "land": "DEUTSCHLAND"
+     },
+     "breite": 48.1549126,
+     "laenge": 9.6143611
+    }
+   ],
+   "homeofficemoeglich": false,
+   "veroeffentlichungszeitraum": {
+    "von": "2026-11-23"
+   },
+   "datumErsteVeroeffentlichung": "2026-11-23",
+   "aenderungsdatum": "2026-11-23T07:42:12.704",
+   "externeURL": "https://jobs.meinestadt.de/deutschland/premium?id=100016254420&ref=393&tmp=100016254420&ecid=affiliate.b2c.arbeitsagentur.non-paid.jobs.CPC.nn.393.323046.",
+   "hauptberuf": "Data Scientist",
+   "firma": "Testbee GmbH",
+   "referenznummer": "19146-100016254420-S",
+   "alleBerufe": [
+    "Data Scientist"
+   ]
+  },
+  {
+   "stellenangebotsart": "ARBEIT",
+   "stellenangebotsTitel": "Senior Manager Data Analytics (m/w/d) bei der Sparkasse KölnBonn",
+   "quereinstiegGeeignet": false,
+   "arbeitszeitSchichtNachtWochenende": false,
+   "arbeitszeitTeilzeitAbend": false,
+   "arbeitszeitTeilzeitNachmittag": false,
+   "arbeitszeitTeilzeitVormittag": true,
+   "arbeitszeitTeilzeitFlexibel": false,
+   "arbeitszeitVollzeit": true,
+   "eintrittszeitraum": {
+    "von": "2026-11-23"
+   },
+   "verguetungsangabe": "KEINE_ANGABEN",
+   "vertragsdauer": "KEINE_ANGABE",
+   "istGeringfuegigeBeschaeftigung": false,
+   "stellenlokationen": [
+    {
+     "adresse": {
+      "plz": "50667",
+      "ort": "Köln",
+      "region": "NORDRHEIN_WESTFALEN",
+      "land": "DEUTSCHLAND"
+     },
+     "breite": 50.938708,
+     "laenge": 6.952988
+    }
+   ],
+   "homeofficemoeglich": true,
+   "homeofficetyp": "NACH_VEREINBARUNG",
+   "veroeffentlichungszeitraum": {
+    "von": "2026-11-23"
+   },
+   "datumErsteVeroeffentlichung": "2026-11-23",
+   "aenderungsdatum": "2026-11-23T07:38:46.376",
+   "externeURL": "https://www.stellenanzeigen.de/job/detail/SDE-132600/?utm_source=bundesagentur&utm_medium=unpaid-partner&utm_campaign=000",
+   "hauptberuf": "Data-Analyst/in",
+   "firma": "Sparkasse KölnBonn",
+   "referenznummer": "11858-SDE-132600-STA-S",
+   "alleBerufe": [
+    "Data-Analyst/in"
+   ]
+  },
+  {
+   "stellenangebotsart": "ARBEIT",
+   "stellenangebotsTitel": "Bankkaufmann / Versicherungskaufmann für Vermögensservice & betriebliche Altersvorsorge (m/w/d)",
+   "quereinstiegGeeignet": false,
+   "arbeitszeitSchichtNachtWochenende": false,
+   "arbeitszeitTeilzeitAbend": false,
+   "arbeitszeitTeilzeitNachmittag": false,
+   "arbeitszeitTeilzeitVormittag": false,
+   "arbeitszeitTeilzeitFlexibel": false,
+   "arbeitszeitVollzeit": true,
+   "eintrittszeitraum": {
+    "von": "2026-11-23"
+   },
+   "verguetungsangabe": "KEINE_ANGABEN",
+   "vertragsdauer": "KEINE_ANGABE",
+   "istGeringfuegigeBeschaeftigung": false,
+   "stellenlokationen": [
+    {
+     "adresse": {
+      "plz": "58636",
+      "ort": "Iserlohn",
+      "region": "NORDRHEIN_WESTFALEN",
+      "land": "DEUTSCHLAND"
+     },
+     "breite": 51.3856877,
+     "laenge": 7.7141774
+    }
+   ],
+   "homeofficemoeglich": false,
+   "veroeffentlichungszeitraum": {
+    "von": "2026-11-23"
+   },
+   "datumErsteVeroeffentlichung": "2026-11-23",
+   "aenderungsdatum": "2026-11-23T07:39:31.225",
+   "externeURL": "https://www.stellenanzeigen.de/job/detail/SDE-116718/?utm_source=bundesagentur&utm_medium=unpaid-partner&utm_campaign=000",
+   "hauptberuf": "Data-Warehouse-Analyst/in",
+   "firma": "Erdmann Financial Management GmbH",
+   "referenznummer": "11858-SDE-116718-STA-S",
+   "alleBerufe": [
+    "Data-Warehouse-Analyst/in"
+   ]
+  }
+ ],
+ "maxErgebnisse": 3,
+ "page": 1,
+ "size": 5,
+ "woOutput": {
+  "bereinigterOrt": "Deutschland",
+  "suchmodus": "LANDSUCHE"
+ },
+ "facetten": {
+  "verguetung": {
+   "counts": {
+    "stunde": 1
+   },
+   "maxCount": 3
+  },
+  "befristung": {
+   "counts": {
+    "3": 3
+   },
+   "maxCount": 3
+  },
+  "externestellenboersen": {
+   "counts": {
+    "true": 3
+   },
+   "maxCount": 3
+  },
+  "behinderung": {
+   "counts": {
+    "false": 3
+   },
+   "maxCount": 3
+  },
+  "pav": {
+   "counts": {
+    "false": 3
+   },
+   "maxCount": 3
+  },
+  "berufsfeld": {
+   "counts": {
+    "IT-Netzwerktechnik, -Administration, -Organisation": 2,
+    "Informatik": 1
+   },
+   "maxCount": 3
+  },
+  "arbeitsort": {
+   "maxCount": 3
+  },
+  "veroeffentlichtseit": {
+   "counts": {
+    "0": 3,
+    "1": 3,
+    "14": 120,
+    "28": 174,
+    "7": 80,
+    "alle": 320
+   },
+   "maxCount": 320
+  },
+  "schulbildung": {
+   "counts": {
+    "0": 3,
+    "1": 3,
+    "11": 3,
+    "12": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 3
+   },
+   "maxCount": 3
+  },
+  "arbeitsort_plz": {
+   "counts": {
+    "50667": 1,
+    "58636": 1,
+    "88524": 1
+   },
+   "maxCount": 3
+  },
+  "arbeitgeber": {
+   "counts": {
+    "Erdmann Financial Management GmbH": 1,
+    "Sparkasse KölnBonn": 1,
+    "Testbee GmbH": 1
+   },
+   "maxCount": 3
+  },
+  "beruf": {
+   "counts": {
+    "Data Scientist": 1,
+    "Data-Analyst/in": 1,
+    "Data-Warehouse-Analyst/in": 1
+   },
+   "maxCount": 3
+  },
+  "homeoffice": {
+   "counts": {
+    "nv_true": 1
+   },
+   "maxCount": 3
+  },
+  "angebotsart": {
+   "counts": {
+    "1": 3
+   },
+   "maxCount": 3
+  },
+  "quereinstieg": {
+   "counts": {
+    "false": 3
+   },
+   "maxCount": 3
+  },
+  "arbeitszeit": {
+   "counts": {
+    "mj": 1,
+    "tz": 1,
+    "vz": 3
+   },
+   "maxCount": 3
+  },
+  "eintrittsdatum": {
+   "counts": {
+    "10_01_01-now": 3,
+    "26_11_01-26_12_01": 3
+   },
+   "maxCount": 3
+  },
+  "zeitarbeit": {
+   "counts": {
+    "false": 3
+   },
+   "maxCount": 3
+  },
+  "topberufsfeld": {
+   "counts": {
+    "IT-Netzwerktechnik, -Administration, -Organisation": 2,
+    "Informatik": 1
+   },
+   "scores": {
+    "IT-Netzwerktechnik, -Administration, -Organisation": 549641,
+    "Informatik": 114373
+   },
+   "maxCount": 3
+  }
+ }
+}

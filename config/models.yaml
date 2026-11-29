@@ -1,0 +1,93 @@
+# LLM routing (spec §3). The ONLY place model IDs live.
+# Each task lists models in fallback order. provider: gemini | claude_cli
+# Claude entries use CLI aliases (sonnet / opus) so the CLI resolves the current model.
+
+providers:
+  gemini:
+    # Free-tier limits change over time — check AI Studio and update here.
+    # The client paces itself to stay under rpm and backs off on HTTP 429.
+    limits:
+      gemini-3.5-flash-lite: {rpm: 15, rpd: 1000}
+      gemini-3.8-flash:      {rpm: 10, rpd: 250}   # 429 "quota exceeded" on this free key (2026-11-23) — not used
+      gemini-3.5-flash:      {rpm: 10, rpd: 250}
+    timeout_s: 60
+    max_429_retries: 2      # then fall through to the next model in the task's chain
+  claude_cli:
+    binary: claude
+    timeout_s: 300
+
+tasks:
+  doctor:            # tiny connectivity check
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  doctor_claude:
+    - {provider: claude_cli, model: sonnet}
+  company_classify:  # B — name normalisation, agency detection, ATS guess
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  jd_extract:        # C
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+    - {provider: gemini, model: gemini-3.5-flash}
+  match_score:       # D
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  tailor:            # E — unused: Resume Matcher tailors with its own LLM setting
+    - {provider: claude_cli, model: sonnet}
+  quality_gate:      # F — different family from the writer. Resume Matcher writes with Gemini
+    - {provider: claude_cli, model: sonnet}          #     (user's RM setting), so Claude checks first.
+    - {provider: gemini, model: gemini-3.5-flash}
+  screening_answer:  # G
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  role_answer:       # form questions answered from job ad + tailored CV (Telegram "💬 Ask", form drafts)
+    - {provider: claude_cli, model: sonnet}
+    - {provider: gemini, model: gemini-3.5-flash}
+  recruiter_email:   # ✉️ short email to the recruiter / hiring manager named in the ad (writing quality first)
+    - {provider: claude_cli, model: sonnet}
+    - {provider: gemini, model: gemini-3.5-flash}
+  application_email: # ✉️ short email for applications sent by email (CV + letter attached)
+    - {provider: claude_cli, model: sonnet}
+    - {provider: gemini, model: gemini-3.5-flash}
+  dash_agent:        # 💬 dashboard agent: answers, CV/letter edit proposals, documents (quality matters: Claude second)
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: claude_cli, model: sonnet}
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  ext_chat:          # 💬 chat in the extension panel: fill / attach / write a document / remember (fast first)
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: claude_cli, model: sonnet}
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  page_read:         # 🧠 a job ad on a page with no machine-readable data: title/company + where the ad starts/ends
+    - {provider: gemini, model: gemini-3.5-flash-lite}     #    (the text itself is cut locally — never AI-written)
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: claude_cli, model: haiku}
+  jd_search:         # 🔎 the job ad isn't on the page: find its URL on the web (only the WebSearch tool; pages are
+    - {provider: claude_cli, model: haiku, tools: [WebSearch]}    # fetched + checked by Job Agent, you confirm)
+    - {provider: claude_cli, model: sonnet, tools: [WebSearch]}
+  jd_match:          # 🎯 JD match: the ad's key terms vs your CV (same / related / missing), cached per CV + ad
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: claude_cli, model: sonnet}
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  translate:         # 🌐 German job-ad text → English for the dashboard (cached per text in `translations`)
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: claude_cli, model: haiku}
+    - {provider: claude_cli, model: sonnet}
+  jd_digest:         # 📝 JD at a glance — only for ads with no headings/bullets the local parser can read
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+    - {provider: gemini, model: gemini-3.5-flash}
+  form_answers:      # 🧠 answer agent: a page of form questions the local fill couldn't, from CV + saved answers
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: claude_cli, model: sonnet}
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  form_check:        # does each filled value fit its question? (before submitting)
+    - {provider: gemini, model: gemini-3.5-flash}
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  reply_classify:    # H
+    - {provider: gemini, model: gemini-3.5-flash-lite}
+  followup_draft:    # I
+    - {provider: claude_cli, model: sonnet}
+  interview_prep:    # J
+    - {provider: claude_cli, model: sonnet}
+  interview_prep_big:
+    - {provider: claude_cli, model: opus}
+  weekly_analysis:   # K
+    - {provider: claude_cli, model: opus}
+    - {provider: claude_cli, model: sonnet}

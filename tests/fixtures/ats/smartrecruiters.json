@@ -1,0 +1,524 @@
+{
+ "offset": 0,
+ "limit": 5,
+ "totalFound": 536,
+ "content": [
+  {
+   "id": "744000163165400",
+   "name": "Reifenmonteur (m/w/d)",
+   "uuid": "d9b8cb31-453a-4383-8ee3-11c54376c4b4",
+   "jobAdId": "d7ed4700-5dfd-451c-bc96-4c6d10c141bf",
+   "defaultJobAd": true,
+   "refNumber": "REF100885W",
+   "company": {
+    "identifier": "Continental",
+    "name": "Continental"
+   },
+   "releasedDate": "2026-11-23T09:06:14.041Z",
+   "location": {
+    "city": "Schwechat",
+    "region": "Niederösterreich",
+    "country": "at",
+    "address": "Wismayrstraße 4",
+    "postalCode": "2320",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "48.1398507",
+    "longitude": "16.4810054",
+    "fullLocation": "Schwechat, Niederösterreich, Austria"
+   },
+   "industry": {
+    "id": "automotive",
+    "label": "Automotive"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "6318959e5532e069fe058ea7",
+     "fieldLabel": "Entry Level",
+     "valueId": "5129d659-3707-4b61-a6ed-8b1dc1b58f5d",
+     "valueLabel": "Professional"
+    },
+    {
+     "fieldId": "617810963ab26404572a54df",
+     "fieldLabel": "Brands",
+     "valueId": "79f75ea1-6112-4898-bd5c-c134f99509a1",
+     "valueLabel": "BestDrive"
+    },
+    {
+     "fieldId": "63189525b6291e14f3bcb5de",
+     "fieldLabel": "Contract Type",
+     "valueId": "d980d4b9-497b-41d4-b09d-c923bf461a4c",
+     "valueLabel": "Undetermined"
+    },
+    {
+     "fieldId": "63189b2482e4b91afb672679",
+     "fieldLabel": "Referral Bonus",
+     "valueId": "39e59e96-5921-4631-9a33-95b0dcae26a5",
+     "valueLabel": "Yes"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "at",
+     "valueLabel": "Austria"
+    },
+    {
+     "fieldId": "6318b229656334219d529024",
+     "fieldLabel": "Legal Entity",
+     "valueId": "0087",
+     "valueLabel": "BestDrive Austria GmbH (0087)"
+    },
+    {
+     "fieldId": "63189781dded4239bf68e404",
+     "fieldLabel": "Field of Work",
+     "valueId": "3cbe67f1-8372-44a6-ac59-a0c113c0565f",
+     "valueLabel": "Engineering"
+    },
+    {
+     "fieldId": "6318945cabb2f550fc17c6b7",
+     "fieldLabel": "Working Time",
+     "valueId": "82c7bb9e-fd81-4c69-8bf0-4268fb3ec170",
+     "valueLabel": "Full Time"
+    },
+    {
+     "fieldId": "631895ea1c5fd6098dfc76f5",
+     "fieldLabel": "Leadership Level",
+     "valueId": "8b6d0f71-8c77-4bd3-a9f8-aa1b2dc65220",
+     "valueLabel": "Leading Self"
+    },
+    {
+     "fieldId": "6318857382e4b91afb672678",
+     "fieldLabel": "Employment Type",
+     "valueId": "11d15407-cd58-4a65-ba93-65762b13d3f9",
+     "valueLabel": "Professional"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Continental/postings/744000163165400",
+   "language": {
+    "code": "de",
+    "label": "German",
+    "labelNative": "Deutsch"
+   }
+  },
+  {
+   "id": "744000163159909",
+   "name": "KFZ - Techniker (m/w/d)",
+   "uuid": "1ed4eb49-4e73-4a3f-ac6a-07d55ccd7f4a",
+   "jobAdId": "85372511-f784-4e8b-a56f-78f722e33329",
+   "defaultJobAd": true,
+   "refNumber": "REF100887A",
+   "company": {
+    "identifier": "Continental",
+    "name": "Continental"
+   },
+   "releasedDate": "2026-11-23T08:34:55.417Z",
+   "location": {
+    "city": "Perg",
+    "region": "Oberösterreich",
+    "country": "at",
+    "address": "Naarner Straße 15",
+    "postalCode": "4320",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "48.2478407",
+    "longitude": "14.6323753",
+    "fullLocation": "Perg, Oberösterreich, Austria"
+   },
+   "industry": {
+    "id": "automotive",
+    "label": "Automotive"
+   },
+   "department": {},
+   "function": {
+    "id": "engineering",
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "6318959e5532e069fe058ea7",
+     "fieldLabel": "Entry Level",
+     "valueId": "5129d659-3707-4b61-a6ed-8b1dc1b58f5d",
+     "valueLabel": "Professional"
+    },
+    {
+     "fieldId": "617810963ab26404572a54df",
+     "fieldLabel": "Brands",
+     "valueId": "79f75ea1-6112-4898-bd5c-c134f99509a1",
+     "valueLabel": "BestDrive"
+    },
+    {
+     "fieldId": "63189525b6291e14f3bcb5de",
+     "fieldLabel": "Contract Type",
+     "valueId": "d980d4b9-497b-41d4-b09d-c923bf461a4c",
+     "valueLabel": "Undetermined"
+    },
+    {
+     "fieldId": "63189b2482e4b91afb672679",
+     "fieldLabel": "Referral Bonus",
+     "valueId": "71bc59f9-4685-4500-beac-622b1b354ea2",
+     "valueLabel": "No"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "at",
+     "valueLabel": "Austria"
+    },
+    {
+     "fieldId": "6318b229656334219d529024",
+     "fieldLabel": "Legal Entity",
+     "valueId": "0087",
+     "valueLabel": "BestDrive Austria GmbH (0087)"
+    },
+    {
+     "fieldId": "63189781dded4239bf68e404",
+     "fieldLabel": "Field of Work",
+     "valueId": "3cbe67f1-8372-44a6-ac59-a0c113c0565f",
+     "valueLabel": "Engineering"
+    },
+    {
+     "fieldId": "6318945cabb2f550fc17c6b7",
+     "fieldLabel": "Working Time",
+     "valueId": "82c7bb9e-fd81-4c69-8bf0-4268fb3ec170",
+     "valueLabel": "Full Time"
+    },
+    {
+     "fieldId": "631895ea1c5fd6098dfc76f5",
+     "fieldLabel": "Leadership Level",
+     "valueId": "8b6d0f71-8c77-4bd3-a9f8-aa1b2dc65220",
+     "valueLabel": "Leading Self"
+    },
+    {
+     "fieldId": "6318857382e4b91afb672678",
+     "fieldLabel": "Employment Type",
+     "valueId": "11d15407-cd58-4a65-ba93-65762b13d3f9",
+     "valueLabel": "Professional"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Continental/postings/744000163159909",
+   "language": {
+    "code": "de",
+    "label": "German",
+    "labelNative": "Deutsch"
+   }
+  },
+  {
+   "id": "744000163146521",
+   "name": "APAC CKU Team & Project Intern",
+   "uuid": "ffd35080-5028-480b-8239-bce4daffb507",
+   "jobAdId": "93f83e21-9d55-4b80-8000-5f651d52f7df",
+   "defaultJobAd": true,
+   "refNumber": "REF100899X",
+   "company": {
+    "identifier": "Continental",
+    "name": "Continental"
+   },
+   "releasedDate": "2026-11-23T06:56:25.401Z",
+   "location": {
+    "city": "Petaling Jaya",
+    "region": "Selangor",
+    "country": "my",
+    "address": "2 Jalan Tandang",
+    "postalCode": "46050",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "3.087491",
+    "longitude": "101.6382729",
+    "fullLocation": "Petaling Jaya, Selangor, Malaysia"
+   },
+   "industry": {
+    "id": "automotive",
+    "label": "Automotive"
+   },
+   "department": {},
+   "function": {
+    "id": "consulting",
+    "label": "Consulting"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "internship",
+    "label": "Internship"
+   },
+   "customField": [
+    {
+     "fieldId": "6318857382e4b91afb672678",
+     "fieldLabel": "Employment Type",
+     "valueId": "a8a3798c-876e-4bee-9ba6-2c8c74c23faa",
+     "valueLabel": "Internship with Approval"
+    },
+    {
+     "fieldId": "6318959e5532e069fe058ea7",
+     "fieldLabel": "Entry Level",
+     "valueId": "0131ce3c-8b5b-4b63-bbb6-24d80fb3d76e",
+     "valueLabel": "Internship"
+    },
+    {
+     "fieldId": "617810963ab26404572a54df",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Continental"
+    },
+    {
+     "fieldId": "63189525b6291e14f3bcb5de",
+     "fieldLabel": "Contract Type",
+     "valueId": "40043ae6-7204-4774-8c7a-f855adfb164c",
+     "valueLabel": "Determined"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "my",
+     "valueLabel": "Malaysia"
+    },
+    {
+     "fieldId": "6318b229656334219d529024",
+     "fieldLabel": "Legal Entity",
+     "valueId": "0285",
+     "valueLabel": "Continental Tyre PJ Malaysia Sdn. Bhd. (0285)"
+    },
+    {
+     "fieldId": "6318945cabb2f550fc17c6b7",
+     "fieldLabel": "Working Time",
+     "valueId": "82c7bb9e-fd81-4c69-8bf0-4268fb3ec170",
+     "valueLabel": "Full Time"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Continental/postings/744000163146521",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000163135202",
+   "name": "Tire Test Engineer",
+   "uuid": "7c1230eb-37cb-48d8-a144-b2ad5155e7b5",
+   "jobAdId": "f8b6ac87-2428-4e5d-a406-eecbdfb5b105",
+   "defaultJobAd": true,
+   "refNumber": "REF100850Q",
+   "company": {
+    "identifier": "Continental",
+    "name": "Continental"
+   },
+   "releasedDate": "2026-11-23T03:03:33.915Z",
+   "location": {
+    "city": "He Fei Shi",
+    "region": "An Hui Sheng",
+    "country": "cn",
+    "address": "Kong Que Tai Lu",
+    "postalCode": "231283",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "31.85056",
+    "longitude": "117.09255",
+    "fullLocation": "He Fei Shi, An Hui Sheng, China"
+   },
+   "industry": {
+    "id": "automotive",
+    "label": "Automotive"
+   },
+   "department": {},
+   "function": {
+    "id": "research",
+    "label": "Research"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "entry_level",
+    "label": "Entry Level"
+   },
+   "customField": [
+    {
+     "fieldId": "631895ea1c5fd6098dfc76f5",
+     "fieldLabel": "Leadership Level",
+     "valueId": "8b6d0f71-8c77-4bd3-a9f8-aa1b2dc65220",
+     "valueLabel": "Leading Self"
+    },
+    {
+     "fieldId": "6318857382e4b91afb672678",
+     "fieldLabel": "Employment Type",
+     "valueId": "11d15407-cd58-4a65-ba93-65762b13d3f9",
+     "valueLabel": "Professional"
+    },
+    {
+     "fieldId": "6318959e5532e069fe058ea7",
+     "fieldLabel": "Entry Level",
+     "valueId": "5129d659-3707-4b61-a6ed-8b1dc1b58f5d",
+     "valueLabel": "Professional"
+    },
+    {
+     "fieldId": "617810963ab26404572a54df",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Continental"
+    },
+    {
+     "fieldId": "63189525b6291e14f3bcb5de",
+     "fieldLabel": "Contract Type",
+     "valueId": "d980d4b9-497b-41d4-b09d-c923bf461a4c",
+     "valueLabel": "Undetermined"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "cn",
+     "valueLabel": "China"
+    },
+    {
+     "fieldId": "6318b229656334219d529024",
+     "fieldLabel": "Legal Entity",
+     "valueId": "0511",
+     "valueLabel": "Continental Tires (China) Co., Ltd. (0511)"
+    },
+    {
+     "fieldId": "6318945cabb2f550fc17c6b7",
+     "fieldLabel": "Working Time",
+     "valueId": "82c7bb9e-fd81-4c69-8bf0-4268fb3ec170",
+     "valueLabel": "Full Time"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Continental/postings/744000163135202",
+   "creator": {
+    "name": "Rujing Xiao"
+   },
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000162814449",
+   "name": "PLT Curing Pre-Cure Prep (PCP)  - Illinois",
+   "uuid": "54925963-6fff-48b4-ae57-3a9aedbc5ada",
+   "jobAdId": "11e8e202-4758-48fe-a6c7-a09d3224971c",
+   "defaultJobAd": true,
+   "refNumber": "REF97863H",
+   "company": {
+    "identifier": "Continental",
+    "name": "Continental"
+   },
+   "releasedDate": "2026-11-20T20:22:47.939Z",
+   "location": {
+    "city": "Mount Vernon",
+    "region": "IL",
+    "country": "us",
+    "address": "11525 State Route 142",
+    "postalCode": "62864",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "38.2926765",
+    "longitude": "-88.8895833",
+    "fullLocation": "Mount Vernon, IL, United States"
+   },
+   "industry": {
+    "id": "automotive",
+    "label": "Automotive"
+   },
+   "department": {},
+   "function": {
+    "id": "manufacturing",
+    "label": "Manufacturing"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "entry_level",
+    "label": "Entry Level"
+   },
+   "customField": [
+    {
+     "fieldId": "631895ea1c5fd6098dfc76f5",
+     "fieldLabel": "Leadership Level",
+     "valueId": "8b6d0f71-8c77-4bd3-a9f8-aa1b2dc65220",
+     "valueLabel": "Leading Self"
+    },
+    {
+     "fieldId": "6318857382e4b91afb672678",
+     "fieldLabel": "Employment Type",
+     "valueId": "11d15407-cd58-4a65-ba93-65762b13d3f9",
+     "valueLabel": "Professional"
+    },
+    {
+     "fieldId": "6318959e5532e069fe058ea7",
+     "fieldLabel": "Entry Level",
+     "valueId": "6bc38799-3289-4072-b41f-f3b2a81524d1",
+     "valueLabel": "Manufacturing"
+    },
+    {
+     "fieldId": "617810963ab26404572a54df",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Continental"
+    },
+    {
+     "fieldId": "63189525b6291e14f3bcb5de",
+     "fieldLabel": "Contract Type",
+     "valueId": "d980d4b9-497b-41d4-b09d-c923bf461a4c",
+     "valueLabel": "Undetermined"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "us",
+     "valueLabel": "United States"
+    },
+    {
+     "fieldId": "6318b229656334219d529024",
+     "fieldLabel": "Legal Entity",
+     "valueId": "0505",
+     "valueLabel": "Continental Tire the Americas, LLC (0505)"
+    },
+    {
+     "fieldId": "6318945cabb2f550fc17c6b7",
+     "fieldLabel": "Working Time",
+     "valueId": "82c7bb9e-fd81-4c69-8bf0-4268fb3ec170",
+     "valueLabel": "Full Time"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Continental/postings/744000162814449",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   },
+   "unpublishOn": "2026-11-25T06:00:00.000Z"
+  }
+ ]
+}

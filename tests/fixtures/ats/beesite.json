@@ -1,0 +1,68 @@
+{
+ "LanguageCode": "EN",
+ "SearchParameters": {
+  "Sort": [
+   {
+    "Criterion": "PublicationStartDate",
+    "Direction": "DESC"
+   }
+  ]
+ },
+ "SearchResult": {
+  "SearchResultCount": 5,
+  "SearchResultCountAll": 39,
+  "SearchResultItems": [
+   {
+    "MatchedObjectId": "247866",
+    "MatchedObjectDescriptor": {
+     "ID": "1",
+     "PositionID": "mer0004awn",
+     "PositionTitle": "Data Analyst (m/w/d)",
+     "PositionURI": "https://jobs.mercedes-benz.com/en/data-analyst-1-mer1",
+     "PublicationChannel": [
+      {
+       "StartDate": "2026-11-20"
+      }
+     ],
+     "PositionLocation": [
+      {
+       "CountryName": "Germany",
+       "CityName": "Stuttgart"
+      }
+     ],
+     "OrganizationName": "Mississauga, 2680 Matheson Blvd East, Suite 500, CAL4W0A5A",
+     "PublicationStartDate": "2026-11-20"
+    },
+    "RelevanceScore": 5,
+    "RelevanceRank": 1
+   },
+   {
+    "MatchedObjectId": "247865",
+    "MatchedObjectDescriptor": {
+     "ID": "2",
+     "PositionID": "mer0004awn",
+     "PositionTitle": "Internal only",
+     "PositionURI": "https://internal-jobs.app.corpintra.net/retail-credit-analyst-247865-MER0004AWN",
+     "PublicationChannel": [
+      {
+       "StartDate": "2026-11-20"
+      }
+     ],
+     "PositionLocation": [
+      {
+       "CountryName": "Canada",
+       "CityName": "Mississauga"
+      }
+     ],
+     "OrganizationName": "Mississauga, 2680 Matheson Blvd East, Suite 500, CAL4W0A5A",
+     "PublicationStartDate": "2026-11-20"
+    },
+    "RelevanceScore": 5,
+    "RelevanceRank": 2
+   }
+  ],
+  "UserArea": {
+   "ExecutionError": 0
+  }
+ }
+}

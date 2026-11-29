@@ -1,0 +1,21 @@
+# test settings (never a real person's)
+base_url: http://localhost:8000
+dashboard_url: http://localhost:3000
+exports_dir: ~/Desktop/Resume Matcher
+timeout_s: 600
+tailor_prompt: full
+tailor_extrapolation: aggressive
+masters:
+  analyst:
+    resume_id: test-analyst-0000
+    label: Master CV for Analyst Roles
+  developer:
+    resume_id: test-developer-0000
+    label: Master CV for Developer Roles
+  ai:
+    resume_id: test-ai-0000
+    label: Master CV for AI Roles
+  sap:
+    resume_id: test-sap-0000
+    label: Master CV for SAP Roles
+default_master: analyst

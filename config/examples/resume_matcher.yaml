@@ -1,0 +1,11 @@
+# Resume Matcher (Docker) — does ALL CV + cover-letter tailoring. `jobagent setup` / `jobagent rm masters` fill this in.
+# masters: one master CV per job area, by Resume Matcher resume id. Master CV templates in Resume Matcher are also
+# found by themselves (by their title: analyst / developer / ai / sap), so this can stay empty.
+base_url: http://localhost:8000
+dashboard_url: http://localhost:3000
+exports_dir: ~/Desktop/Resume Matcher
+timeout_s: 600
+tailor_prompt: full
+tailor_extrapolation: aggressive
+masters: {}
+default_master: analyst

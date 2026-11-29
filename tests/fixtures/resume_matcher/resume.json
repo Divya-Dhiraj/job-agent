@@ -1,0 +1,11 @@
+{"request_id": "x", "data": {"resume_id": "r1", "title": "Master CV for Analyst Roles",
+ "processed_resume": {
+  "personalInfo": {"name": "TEST PERSON", "email": "t@example.com", "phone": "+49 000", "location": "Berlin, Germany"},
+  "summary": "",
+  "workExperience": [{"title": "BI Engineer", "company": "Example SE", "years": "Mar 2025 - Feb 2026",
+                      "description": ["Built a QuickSight dashboard used by 200+ stakeholders."]}],
+  "education": [{"degree": "M.Sc. Computer Science", "institution": "Uni Example", "years": "2023 - 2026", "description": "Grade 2,1"}],
+  "personalProjects": [],
+  "additional": {"technicalSkills": ["SQL, Python"], "languages": ["English (C2)", "German (A2)"]},
+  "customSections": {"custom_1": {"sectionType": "groupedList", "blocks": [{"label": "BI", "items": ["Power BI"]}]}}
+ }}}

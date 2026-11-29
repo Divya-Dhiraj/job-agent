@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pip">#6B3FF0</color>
+    <color name="pipBg">#F7F3FF</color>
+    <color name="pageBg">#F7F3FF</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/pip</item>
+        <item name="android:navigationBarColor">@color/pip</item>
+        <item name="android:windowBackground">@color/pageBg</item>
+        <item name="android:colorAccent">@color/pip</item>
+    </style>
+</resources>

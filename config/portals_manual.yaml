@@ -1,0 +1,16 @@
+# Big employers with custom career sites, wired to a reader by hand (verified live 2026-11-23).
+# Applied by `jobagent companies seed` / `companies manual`; detection never overwrites these.
+- {name: Mercedes-Benz Group, ats: beesite, feed_url: "https://mercedes-benz-beesite-production-gjb.app.beesite.de"}  # public board only, never the intranet host
+- {name: Commerzbank, ats: sitemap, feed_url: "https://jobs.commerzbank.com/sitemap.xml"}
+- {name: Daimler Truck, ats: sitemap, feed_url: "https://jobsearch.daimlertruck.com/sitemap.xml"}
+- {name: Porsche, ats: sitemap, feed_url: "https://jobs.porsche.com/sitemap.xml#location=Deutschland"}
+- {name: E.ON, ats: oracle, feed_url: "https://fa-eylc-saasfaeuraprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"}
+- {name: Siemens Energy, ats: avature, feed_url: "https://jobs.siemens-energy.com/en_US/jobs#path=SearchJobsGermany&location=Deutschland"}
+- {name: Volkswagen, ats: successfactors, feed_url: "https://jobs.volkswagen-group.com"}
+- {name: Deutsche Börse, ats: successfactors, feed_url: "https://career.deutsche-boerse.com"}
+- {name: Siemens Healthineers, ats: phenom, feed_url: "https://careers.siemens-healthineers.com/global/en"}
+
+# Not wired, on purpose (covered through LinkedIn/Indeed/Glassdoor/Arbeitsagentur instead):
+#   SAP (jobs.sap.com answers 403 to automated clients), Deutsche Telekom (403),
+#   Infineon (robots.txt disallows all), Siemens (search allows only 6 results per page),
+#   BMW, Zalando, Deutsche Bank, Adidas, Henkel, Bayer (JavaScript-only sites without a feed or sitemap of job pages)

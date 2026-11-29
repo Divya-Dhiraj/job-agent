@@ -1,0 +1,462 @@
+name,category,website,careers_url,hints
+Adidas,dax,adidas-group.com,https://careers.adidas-group.com,
+Airbus,dax,airbus.com,https://ag.wd3.myworkdayjobs.com/Airbus,
+Allianz,dax,allianz.com,https://careers.allianz.com,
+BASF,dax,basf.com,https://basf.jobs,
+Bayer,dax,bayer.com,https://career.bayer.com,
+Beiersdorf,dax,beiersdorf.com,https://www.beiersdorf.com/career,
+BMW Group,dax,bmwgroup.com,https://www.bmwgroup.jobs,
+Brenntag,dax,brenntag.com,https://www.brenntag.com/en-de/careers,
+Commerzbank,dax,commerzbank.de,https://jobs.commerzbank.com,
+Continental,dax,continental.com,https://jobs.continental.com,Continental
+Covestro,dax,covestro.com,https://www.covestro.com/en/careers,
+Daimler Truck,dax,daimlertruck.com,https://www.daimlertruck.com/karriere,
+Deutsche Bank,dax,db.com,https://careers.db.com,
+Deutsche Börse,dax,deutsche-boerse.com,https://www.deutsche-boerse.com/dbg-de/karriere,
+DHL Group,dax,group.dhl.com,https://careers.dhl.com,
+Deutsche Telekom,dax,telekom.com,https://www.telekom.com/de/karriere,
+E.ON,dax,eon.com,https://www.eon.com/de/ueber-uns/karriere.html,
+Fresenius,dax,fresenius.com,https://karriere.fresenius.de,
+Fresenius Medical Care,dax,freseniusmedicalcare.com,https://jobs.freseniusmedicalcare.com,
+Hannover Rück,dax,hannover-re.com,https://www.hannover-re.com/karriere,
+Heidelberg Materials,dax,heidelbergmaterials.com,https://www.heidelbergmaterials.com/de/karriere,
+Henkel,dax,henkel.com,https://www.henkel.de/karriere,
+Infineon,dax,infineon.com,https://www.infineon.com/careers,
+Mercedes-Benz Group,dax,group.mercedes-benz.com,https://group.mercedes-benz.com/karriere,
+Merck,dax,merckgroup.com,https://www.merckgroup.com/de/careers.html,
+MTU Aero Engines,dax,mtu.de,https://www.mtu.de/de/karriere,
+Munich Re,dax,munichre.com,https://www.munichre.com/de/karriere.html,
+Porsche,dax,porsche.com,https://jobs.porsche.com,
+Qiagen,dax,qiagen.com,https://www.qiagen.com/de/about-us/careers,
+Rheinmetall,dax,rheinmetall.com,https://www.rheinmetall.com/de/karriere,
+RWE,dax,rwe.com,https://www.rwe.com/karriere,
+SAP,dax,sap.com,https://jobs.sap.com,
+Sartorius,dax,sartorius.com,https://www.sartorius.com/de/karriere,
+Siemens,dax,siemens.com,https://jobs.siemens.com,
+Siemens Energy,dax,siemens-energy.com,https://jobs.siemens-energy.com,
+Siemens Healthineers,dax,siemens-healthineers.com,https://www.siemens-healthineers.com/de/careers,
+Symrise,dax,symrise.com,https://www.symrise.com/de/karriere,
+Volkswagen,dax,volkswagen-group.com,https://www.volkswagen-karriere.de,
+Vonovia,dax,vonovia.com,https://www.vonovia.com/karriere,
+Zalando,dax,zalando.com,https://jobs.zalando.com,
+Delivery Hero,mdax,deliveryhero.com,https://careers.deliveryhero.com,deliveryhero
+HelloFresh,mdax,hellofresh.com,https://careers.hellofreshgroup.com,hellofresh
+Scout24,mdax,scout24.com,https://www.scout24.com/karriere,scout24
+TeamViewer,mdax,teamviewer.com,https://www.teamviewer.com/de/unternehmen/karriere,teamviewer
+Nemetschek,mdax,nemetschek.com,https://www.nemetschek.com/karriere,
+Bechtle,mdax,bechtle.com,https://www.bechtle.com/karriere,
+CANCOM,sdax,cancom.com,https://www.cancom.de/karriere,
+adesso,sdax,adesso.de,https://www.adesso.de/de/jobs-karriere,
+GFT Technologies,sdax,gft.com,https://www.gft.com/de/de/karriere,
+Jenoptik,sdax,jenoptik.com,https://www.jenoptik.de/karriere,
+Evotec,mdax,evotec.com,https://www.evotec.com/careers,
+Aixtron,mdax,aixtron.com,https://www.aixtron.com/de/karriere,
+Hensoldt,mdax,hensoldt.net,https://www.hensoldt.net/careers,
+Puma,mdax,puma.com,https://about.puma.com/de/careers,
+Lufthansa Group,mdax,lufthansagroup.com,https://www.lufthansagroup.careers,
+TUI,mdax,tuigroup.com,https://careers.tuigroup.com,
+Fraport,mdax,fraport.com,https://www.fraport.com/de/karriere.html,
+Knorr-Bremse,mdax,knorr-bremse.com,https://www.knorr-bremse.com/de/karriere,
+KION Group,mdax,kiongroup.com,https://www.kiongroup.com/de/Karriere,
+Hugo Boss,mdax,group.hugoboss.com,https://careers.hugoboss.com,
+United Internet,mdax,united-internet.de,https://www.united-internet.de/karriere.html,
+IONOS,mdax,ionos.de,https://www.ionos-group.com/de/karriere.html,
+Atoss Software,sdax,atoss.com,https://www.atoss.com/de/karriere,
+Hypoport,sdax,hypoport.com,https://www.hypoport.com/karriere,
+Auto1 Group,mdax,auto1-group.com,https://www.auto1-group.com/jobs,auto1
+Sixt,mdax,sixt.com,https://www.sixt.jobs,
+Talanx,mdax,talanx.com,https://www.talanx.com/de/karriere,
+Aurubis,mdax,aurubis.com,https://www.aurubis.com/karriere,
+Wacker Chemie,mdax,wacker.com,https://www.wacker.com/cms/de-de/careers,
+Lanxess,mdax,lanxess.com,https://lanxess.com/de-de/karriere,
+Evonik,mdax,evonik.com,https://careers.evonik.com,
+GEA Group,mdax,gea.com,https://www.gea.com/de/careers,
+Krones,mdax,krones.com,https://www.krones.com/de/karriere,
+Dürr,mdax,durr-group.com,https://www.durr-group.com/de/karriere,
+Jungheinrich,mdax,jungheinrich.com,https://www.jungheinrich.de/karriere,
+Rational,mdax,rational-online.com,https://www.rational-online.com/de_de/karriere,
+Nordex,mdax,nordex-online.com,https://www.nordex-online.com/de/karriere,
+SMA Solar,sdax,sma.de,https://www.sma.de/karriere,
+Traton,mdax,traton.com,https://traton.com/de/karriere.html,
+Schaeffler,mdax,schaeffler.com,https://www.schaeffler.com/de/karriere,
+Celonis,scaleup,celonis.com,https://www.celonis.com/careers,celonis
+N26,scaleup,n26.com,https://n26.com/en/careers,n26
+Trade Republic,scaleup,traderepublic.com,https://traderepublic.com/careers,traderepublic
+Personio,scaleup,personio.com,https://www.personio.com/about-personio/careers,personio
+GetYourGuide,scaleup,getyourguide.com,https://careers.getyourguide.com,getyourguide
+Contentful,scaleup,contentful.com,https://www.contentful.com/careers,contentful
+Flix,scaleup,flix.com,https://www.flix.careers,flix
+Raisin,scaleup,raisin.com,https://www.raisin.com/en/careers,raisin
+Solaris,scaleup,solarisgroup.com,https://www.solarisgroup.com/en/careers,solaris
+Scalable Capital,scaleup,scalable.capital,https://de.scalable.capital/karriere,scalablecapital
+Enpal,scaleup,enpal.de,https://www.enpal.de/karriere,enpal
+1Komma5°,scaleup,1komma5.com,https://1komma5.com/de/karriere,1komma5
+sennder,scaleup,sennder.com,https://www.sennder.com/careers,sennder
+Forto,scaleup,forto.com,https://forto.com/en/careers,forto
+Helsing,scaleup,helsing.ai,https://helsing.ai/careers,helsing
+Isar Aerospace,scaleup,isaraerospace.com,https://www.isaraerospace.com/careers,isaraerospace
+Quantum Systems,scaleup,quantum-systems.com,https://quantum-systems.com/careers,quantumsystems
+DeepL,scaleup,deepl.com,https://jobs.deepl.com,deepl
+Aleph Alpha,scaleup,aleph-alpha.com,https://aleph-alpha.com/careers,alephalpha
+Black Forest Labs,scaleup,bfl.ai,https://bfl.ai/careers,blackforestlabs
+Parloa,scaleup,parloa.com,https://www.parloa.com/company/careers,parloa
+Langdock,scaleup,langdock.com,https://www.langdock.com/careers,langdock
+n8n,scaleup,n8n.io,https://n8n.io/careers,n8n
+Pitch,scaleup,pitch.com,https://pitch.com/careers,pitch
+Mambu,scaleup,mambu.com,https://mambu.com/careers,mambu
+Taxfix,scaleup,taxfix.com,https://taxfix.com/careers,taxfix
+Babbel,scaleup,babbel.com,https://jobs.babbel.com,babbel
+Doctolib,scaleup,doctolib.de,https://careers.doctolib.com,doctolib
+ottonova,scaleup,ottonova.de,https://www.ottonova.de/jobs,ottonova
+Clark,scaleup,clark.de,https://www.clark.de/de/jobs,clark
+Moss,scaleup,getmoss.com,https://www.getmoss.com/careers,moss
+Pliant,scaleup,getpliant.com,https://www.getpliant.com/en/careers,pliant
+Billie,scaleup,billie.io,https://www.billie.io/careers,billie
+Upvest,scaleup,upvest.co,https://upvest.co/careers,upvest
+Agicap,scaleup,agicap.com,https://agicap.com/en/careers,agicap
+Staffbase,scaleup,staffbase.com,https://staffbase.com/careers,staffbase
+Omio,scaleup,omio.com,https://www.omio.com/jobs,omio
+HomeToGo,scaleup,hometogo.com,https://careers.hometogo.com,hometogo
+idealo,scaleup,idealo.de,https://jobs.idealo.de,idealo
+Check24,scaleup,check24.de,https://jobs.check24.de,check24
+mobile.de,scaleup,mobile.de,https://karriere.mobile.de,mobilede
+AutoScout24,scaleup,autoscout24.de,https://www.autoscout24.com/careers,autoscout24
+Otto Group,retail,ottogroup.com,https://www.ottogroup.com/de/karriere,
+About You,scaleup,aboutyou.de,https://corporate.aboutyou.de/de/karriere,aboutyou
+Westwing,scaleup,westwing.com,https://www.westwing.com/careers,westwing
+Mytheresa,scaleup,mytheresa.com,https://www.mytheresa.com/careers,mytheresa
+flaschenpost,scaleup,flaschenpost.de,https://www.flaschenpost.de/karriere,flaschenpost
+Grover,scaleup,grover.com,https://www.grover.com/de-en/careers,grover
+FREENOW,scaleup,free-now.com,https://www.free-now.com/careers,freenow
+Konux,scaleup,konux.com,https://www.konux.com/careers,konux
+Twaice,scaleup,twaice.com,https://www.twaice.com/careers,twaice
+Proxima Fusion,scaleup,proximafusion.com,https://www.proximafusion.com/careers,proximafusion
+Marvel Fusion,scaleup,marvelfusion.com,https://marvelfusion.com/careers,marvelfusion
+Neura Robotics,scaleup,neura-robotics.com,https://neura-robotics.com/careers,neurarobotics
+Agile Robots,scaleup,agile-robots.com,https://www.agile-robots.com/careers,agilerobots
+Magazino,scaleup,magazino.ai,https://www.magazino.ai/careers,magazino
+Instagrid,scaleup,instagrid.co,https://www.instagrid.co/careers,instagrid
+Zolar,scaleup,zolar.de,https://www.zolar.de/karriere,zolar
+Thermondo,scaleup,thermondo.de,https://www.thermondo.de/karriere,thermondo
+Choco,scaleup,choco.com,https://choco.com/careers,choco
+Knowunity,scaleup,knowunity.com,https://knowunity.com/careers,knowunity
+Ada Health,scaleup,ada.com,https://ada.com/careers,adahealth
+Avi Medical,scaleup,avimedical.com,https://www.avimedical.com/karriere,avimedical
+Merantix Momentum,scaleup,merantix-momentum.com,https://www.merantix-momentum.com/careers,merantix
+tado,scaleup,tado.com,https://www.tado.com/de-en/careers,tado
+Spryker,scaleup,spryker.com,https://spryker.com/careers,spryker
+commercetools,scaleup,commercetools.com,https://commercetools.com/careers,commercetools
+Usercentrics,scaleup,usercentrics.com,https://usercentrics.com/careers,usercentrics
+Wefox,scaleup,wefox.com,https://www.wefox.com/careers,wefox
+Finom,scaleup,finom.co,https://finom.co/en-de/careers,finom
+Tourlane,scaleup,tourlane.de,https://www.tourlane.de/karriere,tourlane
+Sumup,scaleup,sumup.com,https://www.sumup.com/careers,sumup
+Bitpanda,scaleup,bitpanda.com,https://careers.bitpanda.com,bitpanda
+Dott,scaleup,ridedott.com,https://ridedott.com/careers,dott
+Ecosia,scaleup,ecosia.org,https://jobs.ecosia.org,ecosia
+Accenture,consulting,accenture.com,https://www.accenture.com/de-de/careers,
+Capgemini,consulting,capgemini.com,https://www.capgemini.com/de-de/karriere,
+Deloitte,consulting,deloitte.com,https://www2.deloitte.com/de/de/careers.html,
+PwC,consulting,pwc.de,https://www.pwc.de/de/karriere.html,
+EY,consulting,ey.com,https://www.ey.com/de_de/careers,
+KPMG,consulting,kpmg.de,https://kpmg.com/de/de/home/karriere.html,
+McKinsey,consulting,mckinsey.com,https://www.mckinsey.com/de/careers,
+BCG,consulting,bcg.com,https://careers.bcg.com,
+Roland Berger,consulting,rolandberger.com,https://www.rolandberger.com/de/Join,
+Sopra Steria,consulting,soprasteria.de,https://www.soprasteria.de/karriere,
+msg systems,consulting,msg.group,https://www.msg.group/karriere,
+Exxeta,consulting,exxeta.com,https://exxeta.com/karriere,exxeta
+MHP,consulting,mhp.com,https://www.mhp.com/de/karriere,
+valantic,consulting,valantic.com,https://www.valantic.com/de/karriere,
+NTT DATA,consulting,nttdata.com,https://de.nttdata.com/karriere,
+IBM,consulting,ibm.com,https://www.ibm.com/de-de/careers,
+Cognizant,consulting,cognizant.com,https://careers.cognizant.com,
+Infosys,consulting,infosys.com,https://www.infosys.com/careers,
+Tata Consultancy Services,consulting,tcs.com,https://www.tcs.com/careers,
+CGI,consulting,cgi.com,https://www.cgi.com/de/de/karriere,
+d-fine,consulting,d-fine.com,https://www.d-fine.com/karriere,dfine
+Zühlke,consulting,zuehlke.com,https://www.zuehlke.com/de/karriere,zuehlke
+Thoughtworks,consulting,thoughtworks.com,https://www.thoughtworks.com/de-de/careers,thoughtworks
+Netlight,consulting,netlight.com,https://www.netlight.com/careers,netlight
+codecentric,consulting,codecentric.de,https://www.codecentric.de/karriere,codecentric
+INNOQ,consulting,innoq.com,https://www.innoq.com/de/karriere,innoq
+TNG Technology Consulting,consulting,tngtech.com,https://www.tngtech.com/jobs,tngtech
+Novatec,consulting,novatec-gmbh.de,https://www.novatec-gmbh.de/karriere,novatec
+Allianz Technology,consulting,allianz.com,https://careers.allianz.com,
+DB Systel,consulting,dbsystel.de,https://www.dbsystel.de/dbsystel/karriere,
+Lufthansa Industry Solutions,consulting,lufthansa-industry-solutions.com,https://www.lufthansa-industry-solutions.com/de-de/karriere,
+Materna,consulting,materna.de,https://www.materna.de/karriere,
+Computacenter,consulting,computacenter.com,https://www.computacenter.com/de-de/karriere,
+Atruvia,consulting,atruvia.de,https://www.atruvia.de/karriere,
+Finanz Informatik,consulting,f-i.de,https://www.f-i.de/karriere,
+Dataport,consulting,dataport.de,https://www.dataport.de/karriere,
+BWI,consulting,bwi.de,https://www.bwi.de/karriere,
+T-Systems,consulting,t-systems.com,https://www.t-systems.com/de/de/karriere,
+Detecon,consulting,detecon.com,https://www.detecon.com/de/karriere,
+Alexander Thamm,consulting,alexanderthamm.com,https://www.alexanderthamm.com/de/karriere,alexanderthamm
+Woodmark Consulting,consulting,woodmark.de,https://www.woodmark.de/karriere,woodmark
+The Information Lab,consulting,theinformationlab.de,https://www.theinformationlab.de/karriere,theinformationlab
+INFORM,consulting,inform-software.com,https://www.inform-software.com/de/karriere,inform
+synvert,consulting,synvert.com,https://synvert.com/karriere,synvert
+CINTELLIC Consulting Group,consulting,cintellic.com,https://www.cintellic.com/karriere,cintellic
+Avanade,consulting,avanade.com,https://www.avanade.com/de-de/career,
+Reply,consulting,reply.com,https://www.reply.com/de/careers,
+Q_PERIOR,consulting,q-perior.com,https://www.q-perior.com/karriere,qperior
+Senacor,consulting,senacor.com,https://senacor.com/karriere,senacor
+BearingPoint,consulting,bearingpoint.com,https://www.bearingpoint.com/de-de/karriere,
+Horváth,consulting,horvath-partners.com,https://www.horvath-partners.com/de/karriere,
+Arvato Systems,consulting,arvato-systems.de,https://www.arvato-systems.de/karriere,
+Natuvion,consulting,natuvion.com,https://www.natuvion.com/de/karriere,natuvion
+All for One Group,consulting,all-for-one.com,https://www.all-for-one.com/de/karriere,
+Allgeier,consulting,allgeier.com,https://www.allgeier.com/de/karriere,
+Code Compass,consulting,code-compass.com,,codecompass
+Robert Bosch,industrial,bosch.de,https://jobs.bosch.com,BoschGroup
+ZF Friedrichshafen,industrial,zf.com,https://jobs.zf.com,
+Mahle,industrial,mahle.com,https://jobs.mahle.com,
+Webasto,industrial,webasto-group.com,https://www.webasto-group.com/de/karriere,
+Brose,industrial,brose.com,https://www.brose.com/de-de/karriere,
+Forvia Hella,industrial,hella.com,https://www.hella.com/karriere,
+Festo,industrial,festo.com,https://www.festo.com/de/de/e/karriere,
+Trumpf,industrial,trumpf.com,https://www.trumpf.com/de_DE/karriere,
+KUKA,industrial,kuka.com,https://www.kuka.com/de-de/karriere,
+Siemens Mobility,industrial,mobility.siemens.com,https://jobs.siemens.com,
+Liebherr,industrial,liebherr.com,https://www.liebherr.com/de/deu/karriere,
+Würth,industrial,wuerth.de,https://www.wuerth.de/karriere,
+Voith,industrial,voith.com,https://www.voith.com/corp-de/karriere,
+Freudenberg,industrial,freudenberg.com,https://www.freudenberg.com/de/karriere,
+Heraeus,industrial,heraeus.com,https://www.heraeus.com/de/group/careers,
+Carl Zeiss,industrial,zeiss.de,https://www.zeiss.de/corporate/karriere.html,
+Dräger,industrial,draeger.com,https://www.draeger.com/de_de/Careers,
+B. Braun,industrial,bbraun.de,https://www.bbraun.de/de/karriere.html,
+Vaillant,industrial,vaillant-group.com,https://www.vaillant-group.com/karriere,
+Stihl,industrial,stihl.de,https://karriere.stihl.de,
+Kärcher,industrial,kaercher.com,https://www.kaercher.com/de/karriere.html,
+Miele,industrial,miele.de,https://www.miele.de/de/m/karriere,
+BSH Hausgeräte,industrial,bsh-group.com,https://www.bsh-group.com/de/karriere,
+WITTENSTEIN,industrial,wittenstein.de,https://www.wittenstein.de/de-de/karriere,
+attocube systems,industrial,attocube.com,https://www.attocube.com/en/company/careers,attocube
+KraussMaffei,industrial,kraussmaffei.com,https://www.kraussmaffei.com/de/karriere,
+Rohde & Schwarz,industrial,rohde-schwarz.com,https://www.rohde-schwarz.com/de/karriere,
+Endress+Hauser,industrial,endress.com,https://www.endress.com/de/karriere,
+SICK,industrial,sick.com,https://www.sick.com/de/de/karriere,
+Phoenix Contact,industrial,phoenixcontact.com,https://www.phoenixcontact.com/de-de/karriere,
+Beckhoff,industrial,beckhoff.com,https://www.beckhoff.com/de-de/karriere,
+WAGO,industrial,wago.com,https://www.wago.com/de/karriere,
+Claas,industrial,claas.com,https://www.claas.com/de-de/karriere,
+OHB,industrial,ohb.de,https://www.ohb.de/karriere,
+Diehl,industrial,diehl.com,https://www.diehl.com/career,
+thyssenkrupp,industrial,thyssenkrupp.com,https://www.thyssenkrupp.com/de/karriere,
+Salzgitter AG,industrial,salzgitter-ag.com,https://www.salzgitter-ag.com/de/karriere.html,
+Cariad,industrial,cariad.technology,https://cariad.technology/de/de/careers.html,
+Elektrobit,industrial,elektrobit.com,https://www.elektrobit.com/careers,
+Vector Informatik,industrial,vector.com,https://www.vector.com/de/de/karriere,
+ETAS,industrial,etas.com,https://www.etas.com/de/karriere,
+Audi,industrial,audi.com,https://www.audi.com/de/karriere.html,
+MAN Truck & Bus,industrial,man.eu,https://www.man.eu/karriere,
+Advantest Europe,industrial,advantest.com,https://www.advantest.com/careers,
+JUMO,industrial,jumo.net,https://www.jumo.net/karriere,
+Hilscher,industrial,hilscher.com,https://www.hilscher.com/karriere,
+NavVis,scaleup,navvis.com,https://www.navvis.com/careers,navvis
+DZ Bank,finance,dzbank.de,https://www.karriere.dzbank.de,
+KfW,finance,kfw.de,https://www.kfw.de/KfW-Konzern/Karriere,
+LBBW,finance,lbbw.de,https://www.lbbw.de/karriere,
+BayernLB,finance,bayernlb.de,https://www.bayernlb.de/karriere,
+Helaba,finance,helaba.com,https://www.helaba.com/de/karriere,
+ING Deutschland,finance,ing.de,https://www.ing.jobs/deutschland,
+DKB,finance,dkb.de,https://www.dkb.de/karriere,
+Deka,finance,deka.de,https://www.deka.de/deka-gruppe/karriere,
+Union Investment,finance,union-investment.de,https://www.union-investment.de/karriere,
+ERGO,finance,ergo.com,https://www.ergo.com/de/Karriere,
+Generali Deutschland,finance,generali.de,https://karriere.generali.de,
+AXA Deutschland,finance,axa.de,https://karriere.axa.de,
+R+V Versicherung,finance,ruv.de,https://www.karriere.ruv.de,
+Debeka,finance,debeka.de,https://www.debeka.de/karriere,
+HUK-COBURG,finance,huk.de,https://www.huk.de/karriere,
+Signal Iduna,finance,signal-iduna.de,https://www.signal-iduna.de/karriere,
+DWS,finance,dws.com,https://careers.dws.com,
+Deutsche Bundesbank,finance,bundesbank.de,https://www.bundesbank.de/de/karriere,
+European Central Bank,finance,ecb.europa.eu,https://talent.ecb.europa.eu,
+GENO Broker,finance,genobroker.de,,genobroker
+Avaloq,finance,avaloq.com,https://www.avaloq.com/careers,avaloq
+Fraunhofer,research,fraunhofer.de,https://jobs.fraunhofer.de,
+Max Planck Society,research,mpg.de,https://www.mpg.de/stellenboerse,
+DLR,research,dlr.de,https://www.dlr.de/de/karriere,
+Forschungszentrum Jülich,research,fz-juelich.de,https://www.fz-juelich.de/de/karriere,
+KIT,research,kit.edu,https://www.pse.kit.edu/karriere,
+DKFZ,research,dkfz.de,https://www.dkfz.de/de/stellenangebote,
+DFKI,research,dfki.de,https://www.dfki.de/web/karriere,
+Helmholtz Munich,research,helmholtz-munich.de,https://www.helmholtz-munich.de/karriere,
+Schwarz Gruppe,retail,gruppe.schwarz,https://jobs.schwarz,
+ALDI SÜD,retail,aldi-sued.de,https://www.aldi-sued.de/de/karriere.html,
+ALDI Nord,retail,aldi-nord.de,https://www.aldi-nord.de/karriere.html,
+REWE Group,retail,rewe-group.com,https://karriere.rewe.de,
+EDEKA,retail,edeka.de,https://verbund.edeka/karriere,
+METRO,retail,metroag.de,https://careers.metroag.de,
+Ceconomy,retail,ceconomy.de,https://www.ceconomy.de/de/karriere,
+dm-drogerie markt,retail,dm.de,https://www.dm-jobs.com,
+Rossmann,retail,rossmann.de,https://jobs.rossmann.de,
+Tchibo,retail,tchibo.com,https://www.tchibo.com/karriere,
+FALKE,retail,falke.com,https://www.falke.com/karriere,
+DMG Dental,industrial,dmg-dental.com,https://www.dmg-dental.com/karriere,
+Hügli,retail,huegli.com,https://www.huegli.com/karriere,
+Deutsche Bahn,mobility,deutschebahn.com,https://db.jobs,
+Hermes,mobility,hermesworld.com,https://www.hermesworld.com/karriere,
+Bertelsmann,media,bertelsmann.de,https://www.bertelsmann.de/karriere,
+ProSiebenSat.1,media,prosiebensat1.com,https://www.prosiebensat1.com/karriere,
+Axel Springer,media,axelspringer.com,https://www.axelspringer.com/de/karriere,
+RTL Deutschland,media,rtl.de,https://jobs.rtl.de,
+Hubert Burda Media,media,burda.com,https://www.burda.com/karriere,
+Ströer,media,stroeer.com,https://www.stroeer.com/karriere,
+GEMA,media,gema.de,https://www.gema.de/karriere,
+Telefónica Deutschland,telecom,telefonica.de,https://www.telefonica.de/karriere.html,
+Vodafone Deutschland,telecom,vodafone.de,https://jobs.vodafone.de,
+1&1,telecom,1und1.ag,https://www.1und1.ag/karriere,
+freenet,telecom,freenet-group.de,https://www.freenet-group.de/karriere,
+Uniper,energy,uniper.energy,https://www.uniper.energy/karriere,
+EnBW,energy,enbw.com,https://www.enbw.com/unternehmen/karriere,
+EWE,energy,ewe.com,https://www.ewe.com/de/karriere,
+Vattenfall,energy,vattenfall.de,https://karriere.vattenfall.de,
+TenneT,energy,tennet.eu,https://www.tennet.eu/de/karriere,
+Amprion,energy,amprion.net,https://www.amprion.net/Karriere,
+50Hertz,energy,50hertz.com,https://www.50hertz.com/de/Karriere,
+Stadtwerke München,energy,swm.de,https://www.swm.de/karriere,
+Thüga,energy,thuega.de,https://www.thuega.de/karriere,
+Octopus Energy Germany,energy,octopusenergy.de,https://octopusenergy.de/karriere,octopusenergy
+Haema,health,haema.de,https://www.haema.de/karriere,haema
+10ML,scaleup,10ml.de,,10ml
+Accurids,scaleup,accurids.com,,accurids
+CreateCtrl,consulting,createctrl.com,,createctrl
+Fuseki,consulting,fuseki.net,,fuseki
+Grainset Data,scaleup,grainset.com,,grainset
+HSE,retail,hse.de,https://www.hse.de/karriere,hse
+METYCLE,scaleup,metycle.com,,metycle
+Möhlenhoff,industrial,moehlenhoff.de,https://www.moehlenhoff.de/karriere,moehlenhoff
+OCTRION,consulting,octrion.com,,octrion
+SoundCloud,scaleup,soundcloud.com,https://careers.soundcloud.com,soundcloud
+ResearchGate,scaleup,researchgate.net,https://www.researchgate.net/careers,researchgate
+Blinkist,scaleup,blinkist.com,https://www.blinkist.com/en/careers,blinkist
+komoot,scaleup,komoot.com,https://www.komoot.com/jobs,komoot
+Adjust,scaleup,adjust.com,https://www.adjust.com/company/careers,adjust
+Just Eat Takeaway,scaleup,justeattakeaway.com,https://careers.justeattakeaway.com,justeattakeaway
+Zattoo,scaleup,zattoo.com,https://zattoo.com/company/en/jobs,zattoo
+Kaia Health,scaleup,kaiahealth.com,https://kaiahealth.com/careers,kaiahealth
+HeyJobs,scaleup,heyjobs.co,https://www.heyjobs.co/en-de/careers,heyjobs
+CoachHub,scaleup,coachhub.com,https://www.coachhub.com/careers,coachhub
+lemon.markets,scaleup,lemon.markets,https://www.lemon.markets/careers,lemonmarkets
+Moonfare,scaleup,moonfare.com,https://www.moonfare.com/careers,moonfare
+smava,scaleup,smava.de,https://www.smava.de/karriere,smava
+Kontist,scaleup,kontist.com,https://kontist.com/careers,kontist
+Tomorrow Bank,scaleup,tomorrow.one,https://www.tomorrow.one/de-DE/jobs,tomorrow
+Vivid Money,scaleup,vivid.money,https://vivid.money/en-eu/careers,vivid
+Ostrom,scaleup,ostrom.de,https://www.ostrom.de/en/careers,ostrom
+Cloover,scaleup,cloover.co,https://www.cloover.co/careers,cloover
+Mynaric,scaleup,mynaric.com,https://mynaric.com/careers,mynaric
+The Exploration Company,scaleup,exploration.space,https://www.exploration.space/careers,theexplorationcompany
+ARX Robotics,scaleup,arx-robotics.com,https://arx-robotics.com/careers,arxrobotics
+Getsafe,scaleup,hellogetsafe.com,https://www.hellogetsafe.com/en-de/careers,getsafe
+Element Insurance,scaleup,element.in,https://www.element.in/karriere,element
+Friday Versicherung,scaleup,friday.de,https://www.friday.de/karriere,friday
+hepster,scaleup,hepster.com,https://hepster.com/karriere,hepster
+Avelios Medical,scaleup,avelios.com,https://www.avelios.com/karriere,avelios
+Clue,scaleup,helloclue.com,https://helloclue.com/jobs,clue
+Thryve,scaleup,thryve.health,https://www.thryve.health/careers,thryve
+Oviva,scaleup,oviva.com,https://oviva.com/de/de/karriere,oviva
+neuroflash,scaleup,neuroflash.com,https://neuroflash.com/careers,neuroflash
+Cognigy,scaleup,cognigy.com,https://www.cognigy.com/careers,cognigy
+Rasa,scaleup,rasa.com,https://rasa.com/careers,rasa
+deepset,scaleup,deepset.ai,https://www.deepset.ai/careers,deepset
+Wandelbots,scaleup,wandelbots.com,https://wandelbots.com/careers,wandelbots
+Cosuno,scaleup,cosuno.com,https://www.cosuno.com/careers,cosuno
+Candis,scaleup,candis.io,https://www.candis.io/karriere,candis
+FINN,scaleup,finn.com,https://www.finn.com/en-DE/careers,finn
+InstaFreight,scaleup,instafreight.com,https://instafreight.com/careers,instafreight
+cargo.one,scaleup,cargo.one,https://www.cargo.one/careers,cargoone
+Circula,scaleup,circula.com,https://www.circula.com/karriere,circula
+Freeletics,scaleup,freeletics.com,https://www.freeletics.com/en/corporate/jobs,freeletics
+Holidu,scaleup,holidu.com,https://www.holidu.com/careers,holidu
+think-cell,scaleup,think-cell.com,https://www.think-cell.com/en/career,thinkcell
+IDnow,scaleup,idnow.io,https://www.idnow.io/careers,idnow
+Brainlab,industrial,brainlab.com,https://www.brainlab.com/career,brainlab
+Westernacher,consulting,westernacher-consulting.com,https://westernacher-consulting.com/careers,westernacher
+New Work SE,scaleup,new-work.se,https://www.new-work.se/en/career,newwork
+Jimdo,scaleup,jimdo.com,https://www.jimdo.com/jobs,jimdo
+InnoGames,scaleup,innogames.com,https://www.innogames.com/career,innogames
+Goodgame Studios,scaleup,goodgamestudios.com,https://www.goodgamestudios.com/career,goodgamestudios
+Hapag-Lloyd,mobility,hapag-lloyd.com,https://www.hapag-lloyd.com/de/careers.html,
+Lufthansa Technik,mobility,lufthansa-technik.com,https://www.lufthansa-technik.com/de/karriere,
+Kühne+Nagel,mobility,kuehne-nagel.com,https://jobs.kuehne-nagel.com,
+Statista,scaleup,statista.com,https://www.statista.com/careers,statista
+MOIA,mobility,moia.io,https://www.moia.io/en/careers,moia
+HanseMerkur,finance,hansemerkur.de,https://www.hansemerkur.de/karriere,
+Fielmann,retail,fielmann.de,https://www.fielmann.de/karriere,
+Shopware,scaleup,shopware.com,https://www.shopware.com/en/company/careers,shopware
+REWE digital,retail,rewe-digital.com,https://www.rewe-digital.com/karriere,
+trivago,scaleup,trivago.com,https://company.trivago.com/jobs,trivago
+Ford Germany,industrial,ford.de,https://www.ford.de/ueber-ford/karriere,
+DEUTZ,industrial,deutz.com,https://www.deutz.com/karriere,
+Gothaer,finance,gothaer.de,https://www.gothaer.de/karriere,
+Vorwerk,industrial,vorwerk.com,https://www.vorwerk.com/de/de/c/home/karriere,
+Postbank,finance,postbank.de,https://www.postbank.de/karriere,
+Ebner Stolz,consulting,ebnerstolz.de,https://www.ebnerstolz.de/karriere,
+Software AG,scaleup,softwareag.com,https://www.softwareag.com/en_corporate/company/careers.html,
+Kaufland,retail,kaufland.de,https://kaufland-jobs.de,
+Schwarz Digits,consulting,schwarz-digits.de,https://jobs.schwarz,
+PTV Group,scaleup,ptvgroup.com,https://company.ptvgroup.com/en/careers,ptvgroup
+inovex,consulting,inovex.de,https://www.inovex.de/de/karriere,inovex
+Comma Soft,consulting,comma-soft.com,https://comma-soft.com/karriere,commasoft
+SAP Fioneer,scaleup,sapfioneer.com,https://www.sapfioneer.com/careers,sapfioneer
+Heidelberger Druckmaschinen,industrial,heidelberg.com,https://www.heidelberg.com/global/de/about_heidelberg/careers,
+Aleph Alpha Research,research,aleph-alpha.com,,aleph-alpha
+Cyber Valley,research,cyber-valley.de,https://cyber-valley.de/en/jobs,
+ELLIS Institute Tübingen,research,institute-tue.ellis.eu,https://institute-tue.ellis.eu/en/jobs,
+Fraunhofer IIS,research,iis.fraunhofer.de,https://jobs.fraunhofer.de,
+appliedAI Initiative,research,appliedai.de,https://www.appliedai.de/en/careers,appliedai
+Merantix,scaleup,merantix.com,https://www.merantix.com/careers,merantix
+Peec AI,scaleup,peec.ai,,peecai
+Buena,scaleup,buena.com,,buena
+Tacto,scaleup,tacto.ai,,tacto
+Hive,scaleup,hive.app,,hive
+Ultimate,scaleup,ultimate.ai,,ultimate
+Bryter,scaleup,bryter.com,https://bryter.com/careers,bryter
+Leapsome,scaleup,leapsome.com,https://www.leapsome.com/careers,leapsome
+Personio Engineering,scaleup,personio.com,,personio
+Sastrify,scaleup,sastrify.com,,sastrify
+Payfit,scaleup,payfit.com,,payfit
+Spendesk,scaleup,spendesk.com,,spendesk
+Qonto,scaleup,qonto.com,,qonto
+Unite,scaleup,unite.eu,https://unite.eu/en-gb/careers,unite
+Wolt,scaleup,wolt.com,,wolt
+Kittl,scaleup,kittl.com,,kittl
+Dance,scaleup,dance.co,,dance
+Remberg,scaleup,remberg.de,,remberg
+Workist,scaleup,workist.com,,workist
+Quantilope,scaleup,quantilope.com,,quantilope
+Celus,scaleup,celus.io,,celus
+Yokoy,scaleup,yokoy.io,,yokoy
+Navan,scaleup,navan.com,,navan
+Contentsquare,scaleup,contentsquare.com,,contentsquare
+Datadog,scaleup,datadoghq.com,,datadog
+MongoDB,scaleup,mongodb.com,,mongodb
+Elastic,scaleup,elastic.co,,elastic
+Snowflake,scaleup,snowflake.com,,snowflake
+Databricks,scaleup,databricks.com,,databricks
+Miro,scaleup,miro.com,,miro
+Stripe,scaleup,stripe.com,,stripe
+Airbnb,scaleup,airbnb.com,,airbnb
+Canonical,scaleup,canonical.com,,canonical
+GitLab,scaleup,gitlab.com,,gitlab
+Grafana Labs,scaleup,grafana.com,,grafanalabs
+Cloudflare,scaleup,cloudflare.com,,cloudflare
+JetBrains,scaleup,jetbrains.com,,jetbrains
+Wise,scaleup,wise.com,,wise
+Revolut,scaleup,revolut.com,,revolut
+Klarna,scaleup,klarna.com,,klarna
+Adyen,scaleup,adyen.com,,adyen
+Booking.com,scaleup,booking.com,,bookingcom
+Mollie,scaleup,mollie.com,,mollie
+Picnic,scaleup,picnic.app,,picnic
+Bolt,scaleup,bolt.eu,,bolt
+Hugging Face,scaleup,huggingface.co,,huggingface
+Mistral AI,scaleup,mistral.ai,,mistral
+Cohere,scaleup,cohere.com,,cohere
+Anyline,scaleup,anyline.com,,anyline

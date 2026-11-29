@@ -1,0 +1,106 @@
+# Hard filters, caps, thresholds and schedules (spec §8). Edited only with the user's OK.
+
+location:
+  country: DE
+  cities: []              # empty = all of Germany
+  allow_remote: true
+  allow_hybrid: true
+  allow_onsite: true
+
+title:
+  exclude:                # case-insensitive substrings / regex
+    - werkstudent
+    - working student
+    - praktikum
+    - praktikant
+    - intern\b
+    - internship
+    - abschlussarbeit
+    - masterarbeit
+    - bachelorarbeit
+    - thesis
+    - ausbildung
+    - duales studium
+    - dual study
+    - \bbachelor\b
+    - \bstudent\b
+    - studierende
+    - azubi
+    - schüler
+    - \blead\b
+    - head of
+    - principal
+    - director
+    - vp
+    - \bstaff\b
+    - engineering manager
+    - teamleit
+freshness:
+  max_posted_age_hours: 48
+
+agencies:
+  skip: true
+  keywords: [personalvermittlung, personaldienstleist, recruiting gmbh, staffing, zeitarbeit, arbeitnehmerüberlassung, hays, randstad, adecco, manpower, gulp, experis, michael page, robert half, academic work, amadeus fire, brunel, akkodis, headhunter, personalberatung, executive search, recruiting für, talent acquisition partner, stepstone, indeed, jobware]
+
+blacklist: []             # company names (normalised); add via the dashboard
+
+language:
+  german_level: A2        # user's level (A1–A2)
+  english_level: C1
+  # JD German requirement at or above this level → filtered out
+  reject_if_german_required_at_least:
+
+scoring:
+  tier_a_min: 85
+  tier_b_min: 70
+
+tailor:
+  language: auto          # auto = same as the job ad, en = English, de = Deutsch
+  style: full             # full = 🎯 Full tailor, keywords = 🔑 Keywords, nudge = 🪶 Light touch
+  stretch: aggressive     # aggressive = 💪 Bolder, conservative = 🛡 Strict
+
+caps:
+  daily_applications: 15
+  per_company_per_30_days: 2
+  skip_companies_in_progress: true
+  history_skip_company_days: 30   # also skip companies you applied to via Resume Matcher in the last N days (0 = only same role)   # don't tailor another role at a company that already has an open application
+  pretailor_top_n: 0    # CVs + letters made in advance per search; 0 = only when you click ✨ Prepare / Prepare more (user, 2026-11-25: avoid overloading)
+  max_llm_jobs_per_run: 150
+  prioritise_family: analyst   # these jobs are checked and tailored first in every search (analyst / developer / ai)
+  search_roles:                # job areas searched by scheduled runs (updated to your last manual selection)
+    - analyst
+    - ai
+    - developer
+  batch_size: 25         # jobs checked → scored → tailored together; new applications appear after each batch
+  llm_parallel: 4        # jobs read/scored at the same time (Gemini rate limits are still respected)
+  tailor_parallel: 1     # Resume Matcher makes one CV at a time (it answers 409 to a second one)
+  llm_cache_days: 30     # identical job + CV inputs reuse the earlier result   # extraction calls per run; the rest wait for the next run (free-tier quota)
+
+apply:
+  auto_send: false        # user chose: approve every application on Telegram
+  never_auto_submit: [linkedin, indeed, stepstone, glassdoor, workday, successfactors, xing]
+
+crawl:
+  concurrency: 10
+  per_host_delay_s: 2.0
+  pause_after_failures: 3
+  daily_if_relevant_within_days: 60
+
+followups:
+  follow_up_after_days: 14
+  ghosted_after_days: 30
+
+schedule:
+  runs: ["07:00", "13:00"]
+  gmail_poll_hours: 3
+  weekly_report: "Sun 18:00"
+
+output:
+  excel_path: ~/JobSearch/Job_Tracker.xlsx
+  applications_dir: output/applications
+  backups_keep: 14
+
+# Make it fun: points, daily goal and streak in the app (jobagent.game).
+game:
+  daily_goal_xp: 30      # one submission, or three approvals
+  rest_weekends: true    # Saturdays and Sundays never break your streak

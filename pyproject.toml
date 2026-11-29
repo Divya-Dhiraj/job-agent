@@ -1,0 +1,48 @@
+[project]
+name = "jobagent"
+version = "0.1.0"
+description = "Personal job-search agent: finds jobs, tailors your CV + cover letter (Resume Matcher), fills application forms — runs on your own computer (macOS / Windows)"
+readme = "README.md"
+authors = [
+    { name = "Divya Dhiraj" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "google-api-python-client>=2.202.0",
+    "google-auth-oauthlib>=1.5.0",
+    "google-genai>=3.6.1",
+    "httpx>=0.28.1",
+    "keyring>=25.7.0",
+    "lingua-language-detector>=2.2.0",
+    "openpyxl>=3.1.5",
+    "playwright>=1.65.2",
+    "pydantic>=2.14.4",
+    "pypdf>=7.1.1",
+    "python-jobspy>=1.5.0",
+    "python-telegram-bot>=21",
+    "pyyaml>=6.0.4",
+    "rapidfuzz>=3.14.6",
+    "ruamel-yaml>=0.19.1",
+    "selectolax>=1.0.2",
+    "sqlmodel>=0.0.50",
+    "tenacity>=9.1.4",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+jobagent = "jobagent.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

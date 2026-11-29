@@ -1,0 +1,4 @@
+{"offers": [{"id": 101, "title": "Machine Learning Engineer", "slug": "ml-engineer", "careers_url": "https://example.recruitee.com/o/ml-engineer",
+ "careers_apply_url": "https://example.recruitee.com/o/ml-engineer/c/new", "location": "Berlin, Germany", "city": "Berlin", "country": "Germany",
+ "remote": false, "hybrid": true, "on_site": false, "published_at": "2026-11-22 09:00:00 UTC", "created_at": "2026-11-21 09:00:00 UTC",
+ "description": "<p>Build ML systems.</p>", "requirements": "<ul><li>Python</li><li>PyTorch</li></ul>", "company_name": "Example GmbH"}]}

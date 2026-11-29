@@ -1,0 +1,49 @@
+# Role keywords (EN + DE). Used for board queries, title matching, and choosing
+# which Resume Matcher base CV to tailor (`master:` -> config/resume_matcher.yaml).
+roles:
+  data_scientist:
+    master: ai
+    en: [data scientist, machine learning scientist, applied scientist]
+    de: [datenwissenschaftler, data scientist]
+  data_analyst:
+    master: analyst
+    en: [data analyst, analytics engineer, bi analyst, business intelligence analyst, bi engineer, business intelligence engineer, reporting analyst]
+    de: [datenanalyst, datenanalystin, bi-analyst, bi-entwickler]
+  business_analyst:
+    master: analyst
+    en: [business analyst, product analyst]
+    de: [business analyst, geschäftsanalyst]
+  ai_ml_engineer:
+    master: ai
+    en: [machine learning engineer, ml engineer, ai engineer, mlops engineer, llm engineer, genai engineer, computer vision engineer, nlp engineer]
+    de: [ki-entwickler, ki-ingenieur, machine learning engineer]
+  software_developer:
+    master: developer
+    en: [software developer, software engineer, python developer, backend developer, data engineer]
+    de: [softwareentwickler, softwareentwicklerin, python-entwickler, anwendungsentwickler, dateningenieur]
+
+# Short queries sent to job boards (Arbeitsagentur, JobSpy), grouped by job area.
+board_queries_by_family:
+  analyst:
+    - data analyst
+    - business analyst
+    - business intelligence
+    - analytics engineer
+  ai:
+    - data scientist
+    - machine learning engineer
+    - ai engineer
+  developer:
+    - software engineer python
+    - data engineer
+
+# Combined list kept for backward compatibility.
+board_queries:
+  - data scientist
+  - data analyst
+  - business analyst
+  - machine learning engineer
+  - ai engineer
+  - software engineer python
+  - data engineer
+  - business intelligence

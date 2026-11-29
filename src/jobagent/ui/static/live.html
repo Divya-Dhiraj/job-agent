@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3, viewport-fit=cover">
+<title>Fill form</title>
+<style>
+:root{--bg:#f7f3ff;--panel:#fff;--ink:#22173f;--muted:#6e6487;--line:#e6defa;--line-2:#d6cbf5;--accent:#6b3ff0;--accent-dark:#4f26c9;--accent-ink:#fff;
+  --ok:#14a466;--warn:#b86e00;--bad:#e0424a;--chip:#f2ecff;--radius:18px;
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141022;--panel:#1d1830;--ink:#f1ecff;--muted:#a59cc0;
+  --line:#342b52;--line-2:#433868;--accent:#9b7bff;--accent-dark:#6f4fe0;--accent-ink:#140f24;--ok:#36d18d;--warn:#ffb547;--bad:#ff6b70;--chip:#272040}}
+:root[data-theme="dark"]{--bg:#141022;--panel:#1d1830;--ink:#f1ecff;--muted:#a59cc0;--line:#342b52;--line-2:#433868;--accent:#9b7bff;
+  --accent-dark:#6f4fe0;--accent-ink:#140f24;--ok:#36d18d;--warn:#ffb547;--bad:#ff6b70;--chip:#272040}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:2px solid var(--line);padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center}
+header .t{flex:1;min-width:0} header b{display:block;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header small{color:var(--muted)}
+.btn{border:2px solid var(--line-2);border-bottom-width:4px;background:var(--panel);color:var(--ink);border-radius:14px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent-dark);color:var(--accent-ink)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.5}
+main{padding:12px 16px 250px;max-width:560px;margin:0 auto}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:0 3px 0 var(--line)}
+.muted{color:var(--muted)} .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+#stage{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#stage.screen{touch-action:none;text-align:center}
+#stage.screen #frame{width:auto;max-width:100%;max-height:64vh;margin:0 auto}
+#frame{transition:transform .12s}
+#scrollHint{position:absolute;left:8px;bottom:8px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px}
+#frame{display:block;width:100%;height:auto}
+#busy{position:absolute;top:8px;right:8px;background:var(--panel);border-radius:20px;padding:3px 10px;font-size:12px;border:1px solid var(--line)}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+.tools{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.miss{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)} .miss:first-of-type{border-top:0}
+.miss span{flex:1;min-width:0}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#bar .in{max-width:560px;margin:0 auto}
+#target{font-size:13px;color:var(--muted);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;background:var(--bg);color:var(--ink);max-height:120px}
+.keys{display:flex;gap:6px;margin-top:8px;overflow-x:auto} .keys .btn{white-space:nowrap;flex:none}
+dialog{border:0;border-radius:var(--radius);padding:0;background:var(--panel);color:var(--ink);width:min(92vw,440px);max-height:80vh}
+dialog::backdrop{background:#0006}
+dialog .opts{max-height:60vh;overflow:auto}
+dialog .opt{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;padding:12px 16px;font:inherit}
+dialog .opt.on{font-weight:600;color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:18px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.best{border-color:var(--accent);font-weight:600}
+.chip:disabled{opacity:.5}
+.miss{flex-wrap:wrap} .miss .chips{flex-basis:100%}
+#chips{margin:0 0 6px} #chips:empty{display:none}
+.sum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:200px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:13px;z-index:9;max-width:90vw}
+.seg{display:flex;background:var(--chip);border:2px solid var(--line);border-radius:14px;padding:3px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:800;padding:8px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 2px 0 var(--line-2)}
+.fv{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px}
+.fv.need{border-color:var(--warn)}
+.fv label.q{display:block;font-weight:800;margin-bottom:6px} .fv label.q i{color:var(--bad);font-style:normal}
+.fv input[type=text],.fv input[type=email],.fv input[type=tel],.fv input[type=number],.fv input[type=date],.fv input[type=url],.fv input[type=month],.fv select,.fv textarea{
+  width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line-2);border-radius:12px;padding:10px 12px}
+.fv textarea{min-height:96px;resize:vertical}
+.fv .opts2{display:flex;flex-wrap:wrap;gap:6px}
+.fv .opt2{border:2px solid var(--line-2);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.fv .opt2.on{background:var(--accent);border-color:var(--accent-dark);color:var(--accent-ink)}
+.fv .tick{display:flex;gap:10px;align-items:flex-start;font-weight:700} .fv .tick input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.fv .st{font-size:12px;color:var(--muted);margin-top:4px;min-height:16px}
+.fv .file{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--chip);margin:4px 0;font-weight:700;word-break:break-all}
+.fv .file span{flex:1}
+.fv .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sheetOpt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;padding:12px 16px;font:inherit;font-weight:700}
+.sheetOpt input{width:22px;height:22px;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <button class="btn sm" id="backBtn" aria-label="Back" style="font-size:20px;line-height:1;padding:4px 12px" onclick="history.length > 1 ? history.back() : (location.href = '/#review')">‹</button>
+  <div class="t"><b id="title">Loading…</b><small id="sub"></small></div>
+  <button class="btn sm" id="closeBtn" hidden>Close</button>
+</header>
+<main id="main"><div class="card"><span class="spinner"></span> Loading…</div></main>
+
+<div id="bar" hidden><div class="in">
+  <div id="target">Tap a field on the form, then type here.</div>
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <textarea id="text" rows="1" placeholder="Type here…" enterkeyhint="send"></textarea>
+    <button class="btn primary" id="send">Put in</button>
+  </div>
+  <div class="keys">
+    <button class="btn sm" data-key="Backspace">⌫</button>
+    <button class="btn sm" data-key="Enter">⏎</button>
+    <button class="btn sm" data-key="Shift+Tab">◀ Prev</button>
+    <button class="btn sm" data-key="Tab">Next ▶</button>
+    <button class="btn sm" data-scroll="-500">▲ Up</button>
+    <button class="btn sm" data-scroll="500">▼ Down</button>
+  </div>
+</div></div>
+
+<input type="file" id="phoneFile" accept=".pdf,.doc,.docx,image/*" hidden>
+<dialog id="pick"><div style="padding:14px 16px;border-bottom:1px solid var(--line)"><b id="pickTitle">Choose</b></div>
+  <div class="opts" id="pickOpts"></div>
+  <div style="padding:10px 16px;text-align:right"><button class="btn" onclick="pick.close()">Cancel</button></div></dialog>
+
+<script>
+const APP = Number(location.pathname.split("/").pop());
+const $ = s => document.querySelector(s);
+const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mode = (() => { try { return localStorage.getItem("liveMode") || "page"; } catch(e){ return "page"; } })();   // page = whole page, scroll on the phone
+let quality = (() => { try { return localStorage.getItem("liveQ") || "fast"; } catch(e){ return "fast"; } })();
+let stateTimer = null, lastAuto = "";
+// Pages that scroll inside their own box (SuccessFactors, Workday…) can't be shown as one long picture:
+// then a drag on the picture scrolls the form on the Mac instead of the phone page.
+const remoteScroll = () => mode !== "page" || meta.inner || meta.captcha || meta.h <= (meta.vh || 860) + 2;
+let meta = {w: 412, h: 860}, inflight = 0, focus = null, state = null, lastUrl = null, timer = null;
+
+async function api(path, body){
+  const opt = body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json", "X-JobAgent": "1"}, body: JSON.stringify(body)};
+  const r = await fetch(path, opt);
+  if (!r.ok) { let m = r.statusText; try { const j = await r.json(); m = j.detail || j.error || m; } catch(e){} throw new Error(m); }
+  return r.headers.get("content-type")?.includes("json") ? r.json() : r;
+}
+function toast(msg){ const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3200); }
+
+async function load(){
+  try { state = await api(`/api/live/${APP}`); } catch(e){ $("#main").innerHTML = `<div class="card bad">${h(e.message)}</div>`; return; }
+  $("#title").textContent = state.title; $("#sub").textContent = state.company;
+  if (state.phase === "ready") return showForm();
+  if (state.phase === "outdated") {   // the open form was started before an update: reopen it with the new features
+    $("#main").innerHTML = `<div class="card"><span class="spinner"></span> <b>Updating the form session…</b>
+      <p class="muted">Reopening your form with the latest features (about 30 seconds).</p></div>`;
+    try { await api(`/api/live/${APP}/restart`, {}); } catch(e){ toast(e.message); }
+    return setTimeout(load, 2500);
+  }
+  $("#bar").hidden = true; $("#closeBtn").hidden = true;
+  if (state.phase === "filling") {
+    $("#main").innerHTML = `<div class="card"><span class="spinner"></span> <b>Filling your form on the Mac…</b>
+      <p class="muted">Your details, CV and documents go in first (about 30 seconds). Then you can check it and finish here.</p></div>`;
+    return setTimeout(load, 2000);
+  }
+  const failed = state.phase === "failed";
+  $("#main").innerHTML = `<div class="card">${failed ? `<p class="bad"><b>The form couldn't be opened.</b> ${h(state.error)}</p>` :
+      `<p><b>Open this application's form, already filled in.</b></p>`}
+    <p class="muted">It runs on your Mac; you see it here and finish it with taps and typing. You press the form's Submit yourself.</p>
+    <button class="btn primary" id="startBtn">${failed ? "Try again" : "📝 Open pre-filled form"}</button></div>`;
+  $("#startBtn").onclick = async () => { $("#startBtn").disabled = true; try { await api(`/api/live/${APP}/start`, {}); } catch(e){ toast(e.message); } setTimeout(load, 800); };
+}
+
+function showForm(){
+  if (!$("#stage")) {
+    $("#main").innerHTML = `
+      ${state.blocked ? `<div class="card warn">⚠️ The agent got stuck while filling (${h(state.blocked)}). Finish the rest here.</div>` : ""}
+      <div class="card" id="sumCard"></div>
+      <div class="seg"><button id="vForm">📝 Form</button><button id="vPic">🖼 Picture</button></div>
+      <div id="formView"><div class="card"><span class="spinner"></span> Reading the form…</div></div>
+      <div id="picView">
+      <div class="card" id="missCard"></div>
+      <div class="card" id="filesCard" hidden></div>
+      <div id="stage"><img id="frame" alt="Your form"><span id="busy" hidden><span class="spinner"></span></span><span id="scrollHint" hidden>↕ Drag the picture to scroll the form</span></div>
+      <div class="tools">
+        <button class="btn sm" id="refresh">🔄 Refresh</button>
+        <button class="btn sm" id="back">↩ Back a page</button>
+        <button class="btn sm" id="checkBtn">🔍 What's still empty?</button>
+        <button class="btn sm" id="qBtn"></button>
+        <button class="btn sm" id="modeBtn"></button>
+      </div>
+      </div>
+      <div class="card"><p style="margin-top:0"><b>Finished?</b> Press the form's own Submit / Apply button in the picture (tick any CAPTCHA first).
+        Then tell me, and I'll watch your email for the confirmation.</p>
+        <div class="tools"><button class="btn primary" id="didSubmit">✅ I submitted it</button><button class="btn" id="closeForm">Close without submitting</button></div></div>`;
+    wireStage();
+    $("#vForm").onclick = () => setView("form"); $("#vPic").onclick = () => setView("pic");
+    setView(view);
+  }
+  $("#bar").hidden = view !== "pic"; $("#closeBtn").hidden = false;
+  renderSummary(state.auto ? state.auto : {filled: state.filled, uploaded: state.uploaded});
+  renderMissing(state.missing);
+  suggestAll();
+  loadFiles();
+  frame();
+  clearInterval(timer);
+  timer = setInterval(() => { if (!document.hidden && !inflight && view === "pic") frame(true); }, mode === "page" ? 3000 : 2500);
+  clearInterval(fieldsTimer);
+  fieldsTimer = setInterval(() => { if (!document.hidden && view === "form") loadFields(true); }, 5000);
+  clearInterval(stateTimer);
+  siteCheck(); clearInterval(siteTimer); siteTimer = setInterval(() => { if (!document.hidden) siteCheck(); }, 8000);
+  stateTimer = setInterval(async () => {   // the Mac steps through pages by itself: show what it did
+    if (document.hidden) return;
+    try { const st = await api(`/api/live/${APP}`);
+      if (st.phase !== "ready") { clearInterval(stateTimer); return; }
+      const key = JSON.stringify(st.auto || {}); if (key !== lastAuto) { lastAuto = key; if (st.auto) renderSummary(st.auto); suggestAll(); loadFiles(); }
+    } catch(e){}
+  }, 4000);
+}
+
+let view = (() => { try { return localStorage.getItem("liveView") || "form"; } catch(e){ return "form"; } })();
+let fields = [], docs = [], fieldsKey = "", fieldsTimer = null;
+function setView(v){
+  view = v; try { localStorage.setItem("liveView", v); } catch(e){}
+  $("#vForm").classList.toggle("on", v === "form"); $("#vPic").classList.toggle("on", v === "pic");
+  $("#formView").hidden = v !== "form"; $("#picView").hidden = v !== "pic";
+  $("#bar").hidden = v !== "pic"; document.querySelector("main").style.paddingBottom = v === "pic" ? "250px" : "40px";
+  if (v === "form") loadFields(); else { meta.etag = null; frame(); }
+}
+
+let siteTimer = null, siteWarned = false;
+async function siteCheck(){   // the site's own spam/bot check refused the automated browser: offer the way that works
+  let r; try { r = await api(`/api/live/${APP}/cmd`, {cmd: "sitecheck"}); } catch(e){ return; }
+  if (!r || !r.blocked || siteWarned || $("#siteBlock")) return;
+  siteWarned = true;
+  const card = document.createElement("div"); card.className = "card"; card.id = "siteBlock";
+  card.style.cssText = "border-color:var(--bad)";
+  card.innerHTML = `<b>🚫 This site blocks automated browsers</b>
+    <p class="muted" style="margin:6px 0">It says: “${h(r.text)}”. Nothing was sent. Finish it in your own browser — it takes a few minutes:</p>
+    <ol style="margin:4px 0 8px;padding-left:20px"><li>Save your <b>CV</b> and <b>letter</b> (buttons below).</li>
+      <li>Open the form in your own browser and use the site's <b>“Autofill from resume”</b> if it has one.</li>
+      <li>Copy the rest from <b>Answers to copy</b> in Review, submit, then tap <b>📤 I submitted it</b>.</li></ol>
+    <div class="tools" id="siteBtns"></div>`;
+  $("#main").prepend(card);
+  try { const a = await api(`/api/app/${APP}/answers`);
+    const nativeBtns = window.JobAgentApp && typeof JobAgentApp.openPhoneForm === "function"
+      ? `<button class="btn primary" id="sbPhone">📱 Fill on phone (1-tap attach)</button><button class="btn primary" id="sbChrome">🌐 Chrome + Autofill</button>`
+      : `<a class="btn primary" href="${h(a.link)}" target="_blank" rel="noopener">🌐 Open the form in my browser</a>`;
+    $("#siteBtns").innerHTML = nativeBtns
+      + (a.cv_url ? `<a class="btn" href="${h(a.cv_url)}" target="_blank">📄 CV</a>` : "")
+      + (a.letter_url ? `<a class="btn" href="${h(a.letter_url)}" target="_blank">✉️ Letter</a>` : "");
+    const sp = $("#sbPhone"); if (sp) sp.onclick = () => JobAgentApp.openPhoneForm(APP, a.link);
+    const sc = $("#sbChrome"); if (sc) sc.onclick = () => JobAgentApp.openInChrome(APP, a.link);
+  } catch(e){}
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+let restarting = false;
+function outdated(r){   // the open form was started by an older version: reopen it (once) with the new features
+  if (!r || !/unknown command/i.test(r.error || "") || restarting) return false;
+  restarting = true; clearInterval(fieldsTimer); clearInterval(timer); clearInterval(stateTimer);
+  $("#stage")?.remove(); $("#main").innerHTML = `<div class="card"><span class="spinner"></span> <b>Updating the form session…</b>
+    <p class="muted">Reopening your form with the newest features, pre-filled again (about 30 seconds).</p></div>`;
+  api(`/api/live/${APP}/restart`, {}).catch(() => {}).finally(() => setTimeout(() => { restarting = false; load(); }, 2500));
+  return true;
+}
+async function loadFields(quiet){
+  try { const r = await api(`/api/live/${APP}/cmd`, {cmd: "fields"}); if (outdated(r)) return; showFields(r, quiet); }
+  catch(e){ if (!quiet) $("#formView").innerHTML = `<div class="card bad">${h(e.message)}</div>`; }
+}
+function showFields(r, quiet){
+  if (r.error && !r.fields) return toast(r.error);
+  const key = JSON.stringify(r.fields || []);
+  const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#formView");
+  if (quiet && (key === fieldsKey || typing)) return;   // nothing new, or you're typing: don't redraw under your fingers
+  fieldsKey = key; fields = r.fields || []; docs = r.docs || docs;
+  renderFields();
+}
+const missingFor = label => (missing || []).find(m => m.label && label && (m.label === label || m.label.startsWith(label.slice(0, 40))));
+function renderFields(){
+  const el = $("#formView"); if (!el) return;
+  const need = f => f.required && !f.value && !(f.files || []).length && !(f.shown || []).length;
+  const q = f => `<label class="q">${h(f.label || "Field")}${f.required ? " <i>*</i>" : ""}</label>`;
+  const chips = f => { const m = missingFor(f.label); const s = (m && m.suggestions || []).filter(v => !/password/i.test(v)).slice(0, 4);
+    return s.length && !f.value ? `<div class="opts2" style="margin-top:6px">${s.map(v => `<button class="opt2" data-sug="${f.i}" data-v="${h(v)}">${h(v)}</button>`).join("")}</div>` : ""; };
+  const body = f => {
+    if (f.kind === "radio") return `<div class="opts2">${f.options.map(o => `<button class="opt2 ${o === f.value ? "on" : ""}" data-radio="${f.i}" data-v="${h(o)}">${h(o)}</button>`).join("")}</div>`;
+    if (f.kind === "checkbox") return `<label class="tick"><input type="checkbox" data-check="${f.i}" ${f.value ? "checked" : ""}> <span>${h(f.label)}${f.required ? " <i style='color:var(--bad)'>*</i>" : ""}</span></label>`;
+    if (f.kind === "select") return `<select data-sel="${f.i}"><option value="">— choose —</option>${f.options.filter(o => !/^(-+|please|select|choose|bitte|wählen)/i.test(o)).map(o => `<option ${o === f.value ? "selected" : ""}>${h(o)}</option>`).join("")}</select>`;
+    if (f.kind === "password") return `<div class="muted">🔐 ${f.value ? "Filled on your Mac — never shown here." : "Empty. Use 🖼 Picture to fill it, or ✨ Autofill."}</div>`;
+    if (f.kind === "file") {
+      const names = [...new Set([...(f.files || []), ...(f.shown || [])])];
+      return `${names.length ? names.map(n => `<div class="file">📎 <span>${h(n)}</span></div>`).join("") : `<div class="muted">No file attached.</div>`}
+        <div class="row2"><button class="btn sm primary" data-attach="${f.i}">📎 ${names.length ? "Replace" : "Attach"}</button>
+        ${names.length ? `<button class="btn sm" data-clear="${f.i}">✕ Remove</button>` : ""}</div>`;
+    }
+    const big = f.kind === "textarea";
+    return `${big ? `<textarea data-text="${f.i}" placeholder="${h(f.placeholder || "")}">${h(f.value)}</textarea>`
+                  : `<input type="${h(f.inputType || "text")}" data-text="${f.i}" value="${h(f.value)}" placeholder="${h(f.placeholder || "")}" enterkeyhint="done">`}
+      ${big && !f.value ? `<div class="row2"><button class="btn sm" data-draft="${f.i}">✍️ Draft from my CV</button></div>` : ""}`;
+  };
+  el.innerHTML = (fields.length ? fields.map(f => `<div class="fv ${need(f) ? "need" : ""}" id="fv${f.i}">${f.kind === "checkbox" ? "" : q(f)}${body(f)}${chips(f)}<div class="st" id="st${f.i}"></div></div>`).join("")
+      : `<div class="card muted">No fields on this page — switch to 🖼 Picture to see it.</div>`)
+    + `<div class="card"><div class="row2" style="margin:0"><button class="btn primary" id="fvNext">➡️ Next page</button><button class="btn" id="fvReload">🔄 Refresh</button></div>
+       <p class="muted" style="margin:8px 0 0;font-size:13px">Next never sends anything. The final <b>Submit</b> is always yours — in 🖼 Picture.</p></div>`;
+  const byI = i => fields.find(f => f.i === Number(i));
+  el.querySelectorAll("[data-text]").forEach(x => {
+    const save = () => { const f = byI(x.dataset.text); if (f && x.value !== f.value) setField(f, x.value); };
+    x.addEventListener("change", save);
+    if (x.tagName === "INPUT") x.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); x.blur(); } });
+  });
+  el.querySelectorAll("[data-sel]").forEach(x => x.onchange = () => setField(byI(x.dataset.sel), x.value));
+  el.querySelectorAll("[data-radio]").forEach(x => x.onclick = () => setField(byI(x.dataset.radio), x.dataset.v));
+  el.querySelectorAll("[data-sug]").forEach(x => x.onclick = () => setField(byI(x.dataset.sug), x.dataset.v));
+  el.querySelectorAll("[data-check]").forEach(x => x.onchange = () => {
+    const f = byI(x.dataset.check);
+    if (x.checked && /privacy|consent|agree|einverstanden|datenschutz|terms/i.test(f.label) && !confirm(`Tick “${f.label.slice(0, 140)}”? Your tap is your consent.`)) { x.checked = false; return; }
+    setField(f, x.checked ? "yes" : "no");
+  });
+  el.querySelectorAll("[data-attach]").forEach(x => x.onclick = () => attachSheet(byI(x.dataset.attach)));
+  el.querySelectorAll("[data-clear]").forEach(x => x.onclick = () => fieldCmd({cmd: "clear_file", i: Number(x.dataset.clear)}, Number(x.dataset.clear), "Removed"));
+  el.querySelectorAll("[data-draft]").forEach(x => x.onclick = async () => {
+    const f = byI(x.dataset.draft); x.disabled = true; x.innerHTML = `<span class="spinner"></span> Writing…`;
+    try { const r = await api(`/api/live/${APP}/draft`, {label: f.label}); toast(r.typed ? "✍️ Draft put in — read it and change anything." : "Drafted — check it below.");
+      if (!r.typed) { const t = el.querySelector(`[data-text="${f.i}"]`); if (t) t.value = r.answer; } }
+    catch(e){ toast(e.message); } loadFields();
+  });
+  $("#fvNext").onclick = async e => { e.target.disabled = true; e.target.innerHTML = `<span class="spinner"></span> Next…`;
+    const r = await fieldCmd({cmd: "next"}); if (r && r.clicked) { toast(`➡️ ${r.clicked}`); setTimeout(() => { suggestAll(); loadFields(); }, 1500); } };
+  $("#fvReload").onclick = () => { suggestAll(); loadFields(); };
+}
+async function fieldCmd(body, i, okText){
+  const st = i != null ? $("#st" + i) : null; if (st) st.innerHTML = `<span class="spinner"></span> Saving…`;
+  try { const r = await api(`/api/live/${APP}/cmd`, body); if (outdated(r)) return;
+    if (r.error || r.ok === false) { if (st) st.innerHTML = `<span class="bad">${h(r.error || "Couldn't do that")}</span>`; else toast(r.error || "Couldn't do that"); }
+    if (r.fields) { fieldsKey = ""; showFields(r); }
+    const st2 = i != null ? $("#st" + i) : null; if (st2 && r.ok !== false && !r.error) st2.innerHTML = `<span class="ok">✓ ${h(okText || "Saved on the form")}</span>`;
+    return r;
+  } catch(e){ if (st) st.innerHTML = `<span class="bad">${h(e.message)}</span>`; else toast(e.message); }
+}
+function setField(f, value){ return fieldCmd({cmd: "set_field", i: f.i, value, label: f.label, kind: f.kind === "textarea" ? "text" : f.kind, remember: true}, f.i); }
+
+function attachSheet(f){
+  // choose any number of documents; a field that takes several files gets them separately (added to what's there),
+  // a field that takes one file gets them combined into one PDF (CV, letter, certificates, references)
+  const picked = new Set(), extra = [];
+  const draw = () => {
+    const all = [...docs, ...extra];
+    const n = picked.size;
+    $("#pickTitle").textContent = `📎 ${f.label}`;
+    $("#pickOpts").innerHTML = `<div class="muted" style="padding:10px 16px 4px;font-size:13px">${f.multiple
+        ? "This field takes <b>several files</b> — tick all you want."
+        : "This field takes <b>one file</b> — tick several and they're combined into one PDF (CV first)."}</div>
+      ${all.map(d => `<label class="sheetOpt"><input type="checkbox" value="${h(d.id)}" ${picked.has(d.id) ? "checked" : ""}> <span style="flex:1">${h(d.label)}</span></label>`).join("")}
+      <button class="sheetOpt" id="phoneAdd">📱 <span style="flex:1">Add from this phone (one or more)…</span></button>
+      <label class="sheetOpt" style="font-weight:600;font-size:14px"><input type="checkbox" id="keepDoc" ${keepDoc ? "checked" : ""}> Keep phone files in my documents</label>
+      ${docs.filter(d => !["cv", "letter"].includes(d.id)).length || extra.length ? "" : `<div class="muted" style="padding:6px 16px;font-size:13px">No certificates or references saved yet — add them from this phone.</div>`}
+      <div style="padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="attachGo" ${n ? "" : "disabled"}>📎 ${!n ? "Attach" : f.multiple ? `Attach ${n} file${n > 1 ? "s" : ""}` : n > 1 ? `Attach ${n} as one PDF` : "Attach"}</button>
+        ${f.multiple && ((f.files || []).length || (f.shown || []).length) ? `<label style="display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600"><input type="checkbox" id="addMode" checked style="width:20px;height:20px;accent-color:var(--accent)"> keep the files already there</label>` : ""}
+      </div>`;
+    $("#pickOpts").querySelectorAll("input[type=checkbox][value]").forEach(x => x.onchange = () => { x.checked ? picked.add(x.value) : picked.delete(x.value); draw(); });
+    $("#keepDoc").onchange = e => { keepDoc = e.target.checked; };
+    $("#phoneAdd").onclick = () => {
+      const inp = $("#phoneFile"); inp.value = ""; inp.multiple = true;
+      inp.onchange = async () => {
+        const list = [...inp.files]; if (!list.length) return;
+        $("#phoneAdd").innerHTML = `<span class="spinner"></span> <span style="flex:1">Sending ${list.length} file(s) to your Mac…</span>`;
+        for (const file of list) {
+          try {
+            const res = await fetch(`/api/live/${APP}/stage`, {method: "POST", body: file, headers: {"X-JobAgent": "1",
+              "X-Filename": encodeURIComponent(file.name), "X-Keep": keepDoc ? "1" : "0"}});
+            const r = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(r.detail || `upload failed (${res.status})`);
+            if (r.saved) docs.push({id: r.id, label: r.label}); else extra.push({id: r.id, label: r.label});
+            picked.add(r.id);
+          } catch(e){ toast(`${file.name}: ${e.message}`); }
+        }
+        if (keepDoc) toast("✓ Saved in your documents too");
+        draw();
+      };
+      inp.click();
+    };
+    $("#attachGo").onclick = () => {
+      const add = !!($("#addMode") && $("#addMode").checked);
+      const ids = [...picked]; pick.close();
+      fieldCmd({cmd: "attach", i: f.i, docs: ids, add}, f.i, ids.length > 1 && !f.multiple ? "Attached as one PDF" : "Attached");
+    };
+  };
+  draw(); pick.onclose = null; pick.showModal();
+}
+let keepDoc = true;
+
+function renderSummary(r){
+  const el = $("#sumCard"); if (!el || !r) return;
+  const bits = [];
+  if (r.filled != null) bits.push(`✅ <b>${r.filled}</b> field(s) filled`);
+  if (r.password) bits.push(`🔐 Password: ${h(r.password)}`);
+  if (r.password_note) bits.push(h(r.password_note));
+  if (r.steps && r.steps.length) bits.push(`➡️ ${r.steps.map(h).join(" → ")}`);
+  if (r.note) bits.push(`<b>${h(r.note)}</b>`);
+  if (r.uploaded && r.uploaded.length) bits.push(`📎 ${r.uploaded.length} file(s)`);
+  el.innerHTML = `<div class="sum"><span style="flex:1">${bits.join(" · ") || "Your known details go in automatically."}</span>
+    <button class="btn sm primary" id="autoBtn">✨ Autofill this page</button></div>`;
+  $("#autoBtn").onclick = autofill;
+}
+
+async function autofill(){
+  const b = $("#autoBtn"); if (b) { b.disabled = true; b.innerHTML = `<span class="spinner"></span> Filling…`; }
+  const r = await cmd({cmd: "autofill"});
+  if (r) { renderSummary(r); renderMissing(r.missing); loadFiles(); if (view === "form") loadFields(); toast(r.filled ? `✓ ${r.filled} field(s) filled` : "Nothing new I could fill on this page."); }
+  else if (b) { b.disabled = false; b.textContent = "✨ Autofill this page"; }
+}
+
+let missing = [];
+function renderMissing(list){
+  const el = $("#missCard"); if (!el) return;
+  missing = list || [];
+  if (!missing.length) { el.innerHTML = `<span class="ok">✓ No required field looks empty.</span> <span class="muted">Scroll through to check the rest.</span>`; return; }
+  const auto = m => (m.suggestions || []).length && !["checkbox", "consent", "password"].includes(m.kind);
+  const withSugg = missing.filter(auto).length;
+  el.innerHTML = `<div class="sum"><b style="flex:1">${missing.length} required field(s) still empty</b>
+      ${withSugg ? `<button class="btn sm primary" id="acceptAll">✓ Accept all suggestions</button>` : ""}</div>` +
+    missing.map((m, i) => `
+    <div class="miss"><span>${h(m.label || "Field")}</span>
+      ${["checkbox", "password", "consent"].includes(m.kind) ? "" : `<button class="btn sm" data-type="${i}">✏️ Type</button>`}${m.kind === "text" ? `<button class="btn sm" data-draft="${i}">✍️ Draft</button>` : ""}
+      <div class="chips">${(m.suggestions || []).map((v, j) => `<button class="chip ${j === 0 ? "best" : ""}" data-m="${i}" data-v="${j}">${h(v)}</button>`).join("")}</div></div>`).join("");
+  el.querySelectorAll("[data-v]").forEach(b => b.onclick = async () => {
+    const m = missing[b.dataset.m], v = m.suggestions[b.dataset.v];
+    if ((v === "✅ I agree" || m.kind === "consent") && !confirm(`${m.kind === "consent" ? "Accept" : "Tick"} “${m.label.slice(0, 120)}”? Your tap is your consent.`)) return;
+    b.disabled = true;
+    const r = await cmd({cmd: "fill_many", items: [{label: m.label, value: v, kind: m.kind, remember: true}]});
+    const ok = r && Object.values(r.done || {})[0];
+    if (r) { toast(m.kind === "consent" ? (ok ? "✓ Consent given" : "Couldn't accept it — tap the link in the picture and press Proceed.")
+                   : ok ? "✓ Filled" : "Couldn't put that in — tap the field in the picture."); renderMissing(r.missing); }
+    if (m.kind === "consent" && !ok) $("#stage").scrollIntoView({behavior: "smooth"});
+  });
+  const all = $("#acceptAll");
+  if (all) all.onclick = async () => {
+    const items = missing.filter(auto).map(m => ({label: m.label, value: m.suggestions[0], kind: m.kind, remember: true}));
+    all.disabled = true; all.innerHTML = `<span class="spinner"></span>`;
+    const r = await cmd({cmd: "fill_many", items});
+    if (r) { const ok = Object.values(r.done || {}).filter(Boolean).length; toast(`✓ ${ok} of ${items.length} filled`); renderMissing(r.missing); }
+  };
+  el.querySelectorAll("[data-type]").forEach(b => b.onclick = () => { const m = missing[b.dataset.type]; focus = {label: m.label, byLabel: true}; showTarget(); $("#text").value = ""; $("#text").focus(); });
+  el.querySelectorAll("[data-draft]").forEach(b => b.onclick = async () => {
+    const m = missing[b.dataset.draft]; b.disabled = true; b.innerHTML = `<span class="spinner"></span>`;
+    try { const r = await api(`/api/live/${APP}/draft`, {label: m.label});
+      toast(r.typed ? "Draft typed into the form — check it in the picture." : "Drafted, but I couldn't place it — copy it from below.");
+      if (!r.typed || r.needs_user_input) { focus = {label: m.label, byLabel: true}; showTarget(); $("#text").value = r.answer; }
+      await suggestAll(); frame();
+    } catch(e){ toast(e.message); b.disabled = false; b.textContent = "✍️ Draft"; }
+  });
+}
+
+async function suggestAll(){ try { const r = await api(`/api/live/${APP}/cmd`, {cmd: "suggest"}); renderMissing(r.missing || []); if (view === "form" && fields.length) renderFields(); } catch(e){} }
+
+let files = {fields: [], docs: []};
+async function loadFiles(){   // uploads now live in the 📝 Form view (see, replace, remove, add from the phone)
+  const el = $("#filesCard"); if (!el) return; el.hidden = true; return;
+  try { files = await api(`/api/live/${APP}/cmd`, {cmd: "files"}); } catch(e){ files = {fields: [], docs: []}; }
+  if (!files.fields || !files.fields.length) { el.hidden = true; return; }
+  el.hidden = false;
+  const fieldsTxt = files.fields.map(f => `${h(f.label)}: ${f.files.length ? `<span class="ok">${h(f.files.join(", "))}</span>` : `<span class="muted">empty</span>`}`).join("<br>");
+  el.innerHTML = `<b>📎 Upload</b><div class="muted" style="margin:4px 0 6px">${fieldsTxt}</div>
+    <div class="chips">${files.docs.map(d => `<button class="chip" data-doc="${h(d.id)}">${h(d.label)}</button>`).join("")}
+      ${files.docs.length > 1 ? `<button class="chip best" data-all="1">📎 All in one PDF</button>` : ""}</div>`;
+  el.querySelectorAll("[data-doc]").forEach(b => b.onclick = () => attach([b.dataset.doc]));
+  const allBtn = el.querySelector("[data-all]");
+  if (allBtn) allBtn.onclick = () => attach(files.docs.map(d => d.id));
+}
+
+async function attach(ids){
+  let field = null;
+  if (files.fields.length > 1) {
+    field = await new Promise(res => {
+      $("#pickTitle").textContent = "Which upload field?";
+      $("#pickOpts").innerHTML = files.fields.map(f => `<button class="opt" data-f="${f.i}">${h(f.label)}${f.files.length ? " (has a file)" : ""}</button>`).join("");
+      $("#pickOpts").querySelectorAll(".opt").forEach(b => b.onclick = () => { pick.close(); res(Number(b.dataset.f)); });
+      pick.onclose = () => res(null); pick.showModal();
+    });
+    if (field === null) return;
+  }
+  const r = await cmd({cmd: "upload", docs: ids, field});
+  if (r && r.ok) toast(`✓ Attached ${r.uploaded.join(", ")}`);
+  loadFiles();
+}
+
+async function chipsFor(f){
+  const el = $("#chips"); el.innerHTML = "";
+  if (!f || !f.label) return;
+  try { const r = await api(`/api/live/${APP}/cmd`, {cmd: "suggest", label: f.label, kind: f.secret ? "password" : "text"});
+    el.innerHTML = (r.suggestions || []).map(v => `<button class="chip">${h(v)}</button>`).join("");
+    el.querySelectorAll(".chip").forEach(b => b.onclick = async () => {
+      if ((focus && focus.byLabel) || b.textContent.includes("password")) { const x = await cmd({cmd: "fill_many", items: [{label: focus.label, value: b.textContent}]}); if (x) renderMissing(x.missing); }
+      else await cmd({cmd: "type", text: b.textContent, replace: true});
+      el.innerHTML = ""; toast("✓ Put in");
+    });
+  } catch(e){}
+}
+
+async function check(){ await suggestAll(); }
+
+async function frame(quiet){
+  inflight++; if (!quiet) $("#busy").hidden = false;
+  try {
+    const r = await fetch(`/api/live/${APP}/frame?q=${quality}&full=${mode === "page" ? 1 : 0}`, {cache: "no-store", headers: meta.etag ? {"If-None-Match": `"${meta.etag}"`} : {}});
+    if (r.status === 409) { clearInterval(timer); $("#stage")?.remove(); return load(); }
+    if (r.status === 304) return;   // unchanged: keep the current picture
+    if (!r.ok) throw new Error(await r.text());
+    const prevUrl = meta.url;
+    meta = JSON.parse(r.headers.get("X-Meta") || "{}");
+    if (prevUrl && meta.url && prevUrl !== meta.url) onNewPage();
+    const url = URL.createObjectURL(await r.blob()); const img = $("#frame");
+    img.onload = () => { if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = url; }; img.src = url; img.style.transform = "";
+    stageMode();
+  } catch(e){ if (!quiet) toast(e.message); }
+  finally { inflight--; $("#busy").hidden = !inflight; }
+}
+
+async function cmd(body, refresh = true){
+  inflight++; $("#busy").hidden = false;
+  try { const r = await api(`/api/live/${APP}/cmd`, body); if (outdated(r)) return; if (r.error) toast(r.error); if (refresh) await frame(true); return r; }
+  catch(e){ toast(e.message); }
+  finally { inflight--; $("#busy").hidden = !inflight; }
+}
+
+let newPageTimer = null;
+function onNewPage(){   // the Mac fills a new page by itself; refresh the summary, chips and uploads after it
+  clearTimeout(newPageTimer);
+  newPageTimer = setTimeout(async () => {
+    try { const st = await api(`/api/live/${APP}`); if (st.auto) renderSummary(st.auto); } catch(e){}
+    suggestAll(); loadFiles(); frame(true);
+  }, 3500);
+}
+
+function showTarget(){
+  $("#target").innerHTML = focus ? (focus.secret ? `🔐 <b>${h(focus.label || "Password")}</b> — filled by the Mac, never shown here.` :
+    `Typing into: <b>${h(focus.label || "the selected field")}</b>`) : "Tap a field on the form, then type here.";
+  chipsFor(focus);
+}
+
+function stageMode(){
+  const st = $("#stage"); if (!st) return;
+  const remote = remoteScroll();
+  st.classList.toggle("screen", remote);
+  $("#scrollHint").hidden = !remote;
+}
+
+let captchaTold = false;
+function wireStage(){
+  const img = $("#frame"); let start = null;
+  const pos = e => { const r = img.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width * meta.w, y: (e.clientY - r.top) / r.height * meta.h, py: e.clientY}; };
+  img.addEventListener("dragstart", e => e.preventDefault());
+  img.addEventListener("pointerdown", e => { start = pos(e); if (remoteScroll()) try { img.setPointerCapture(e.pointerId); } catch(x){} });
+  img.addEventListener("pointermove", e => {   // show the drag right away; the form scrolls when you let go
+    if (!start || !remoteScroll()) return;
+    const dy = e.clientY - start.py; if (Math.abs(dy) > 12) img.style.transform = `translateY(${Math.max(-260, Math.min(260, dy))}px)`;
+  });
+  img.addEventListener("pointercancel", () => { start = null; img.style.transform = ""; });   // the browser took it as a scroll
+  img.addEventListener("pointerup", async e => {
+    if (!start) return;
+    if (meta.captcha && !captchaTold) { captchaTold = true; toast("🧩 Puzzle: tap each square once, wait for the picture to update, then press Verify / Next."); } const p = pos(e), dy = start.py - p.py; const s = start; start = null;
+    if (Math.abs(dy) > 12) {   // whole-page picture: the phone already scrolled it, nothing to send
+      if (!remoteScroll()) return;
+      img.style.transform = "";
+      return cmd({cmd: "scroll", x: s.x, y: s.y, dy: dy * (meta.h / img.getBoundingClientRect().height) * 1.5});
+    }
+    img.style.transform = "";
+    const r = await cmd({cmd: "tap", x: p.x, y: p.y, page: !remoteScroll()});
+    if (!r) return;
+    if (r.select) return openPicker(r.select);
+    if (r.note) toast(r.note);
+    focus = r.focus || null; showTarget();
+    if (focus) $("#text").value = focus.value || "";
+  });
+  $("#refresh").onclick = () => { meta.etag = null; frame(); };
+  const mLabel = () => { $("#modeBtn").textContent = mode === "page" ? "📄 Whole page" : "🖥 Screen mode"; stageMode(); };
+  mLabel();
+  $("#modeBtn").onclick = () => { mode = mode === "page" ? "screen" : "page"; try { localStorage.setItem("liveMode", mode); } catch(e){}
+    meta.etag = null; mLabel(); frame(); toast(mode === "page" ? "Whole page: scroll it like a normal page" : "Screen mode: for pages with their own scroll areas"); };
+  const qLabel = () => { $("#qBtn").textContent = quality === "fast" ? "⚡ Fast picture" : "🔍 Sharp picture"; };
+  qLabel();
+  $("#qBtn").onclick = () => { quality = quality === "fast" ? "sharp" : "fast"; try { localStorage.setItem("liveQ", quality); } catch(e){}
+    meta.etag = null; qLabel(); frame(); };
+  $("#back").onclick = () => cmd({cmd: "back"});
+  $("#checkBtn").onclick = check;
+  $("#didSubmit").onclick = () => finish(true);
+  $("#closeForm").onclick = () => finish(false);
+}
+
+function openPicker(sel){
+  $("#pickTitle").textContent = sel.label || "Choose one";
+  $("#pickOpts").innerHTML = sel.options.map((o, i) => `<button class="opt ${i === sel.current ? "on" : ""}" data-o="${i}">${h(o || "—")}</button>`).join("");
+  $("#pickOpts").querySelectorAll(".opt").forEach(b => b.onclick = async () => { pick.close(); await cmd({cmd: "choose", option: sel.options[b.dataset.o]}); });
+  pick.showModal();
+}
+
+async function send(){
+  const text = $("#text").value; if (!text) return;
+  if (focus && focus.byLabel) {
+    const r = await cmd({cmd: "fill", label: focus.label, value: text, remember: true});
+    toast(r && r.ok ? "✓ Put in" : "Couldn't find that field — tap it in the picture instead.");
+    if (r && r.ok) { check(); focus = null; showTarget(); }
+  } else {
+    if (!focus) toast("Tip: tap the field in the picture first.");
+    await cmd({cmd: "type", text, replace: !!focus});
+  }
+  $("#text").value = ""; $("#text").blur();
+}
+
+async function finish(submitted){
+  if (!submitted && !confirm("Close the form without submitting? Your answers in it will be lost (saved ones stay).")) return;
+  try {
+    let r;
+    if (submitted) {
+      toast("📬 Checking your inbox for their confirmation…");
+      r = await api(`/api/live/${APP}/done`, {submitted: true});
+      if (r.needs_confirm) {
+        if (!confirm(r.message + "\n\nTap OK only if you pressed Submit and saw it go through.")) { toast("Not marked. The form is still open."); return; }
+        r = await api(`/api/live/${APP}/done`, {submitted: true, sure: true});
+      }
+    } else r = await api(`/api/live/${APP}/done`, {submitted});
+    clearInterval(timer);
+    $("#bar").hidden = true; $("#closeBtn").hidden = true;
+    $("#main").innerHTML = `<div class="card">${submitted ? `<p class="ok"><b>📤 Noted as submitted.</b></p><p class="muted">${h(r.message || "")}</p>` :
+      `<p><b>Form closed.</b></p><button class="btn" onclick="location.reload()">Open it again</button>`}</div>`;
+  } catch(e){ toast(e.message); }
+}
+
+$("#send").onclick = send;
+$("#text").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !(focus && focus.multiline)) { e.preventDefault(); send(); } });
+document.querySelectorAll("[data-key]").forEach(b => b.onclick = async () => { const r = await cmd({cmd: "key", key: b.dataset.key}); if (r && "focus" in r) { focus = r.focus; showTarget(); if (focus) $("#text").value = focus.value || ""; } });
+document.querySelectorAll("[data-scroll]").forEach(b => b.onclick = () => !remoteScroll()
+  ? window.scrollBy({top: Number(b.dataset.scroll), behavior: "smooth"})
+  : cmd({cmd: "scroll", x: meta.w / 2, y: meta.h / 2, dy: Number(b.dataset.scroll)}));
+$("#closeBtn").onclick = () => finish(false);
+load();
+</script>
+</body>
+</html>
